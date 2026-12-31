@@ -1,0 +1,375 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "c9b0cab000959e79c270c142249778b37f1d2537fc06c33de98c9a8f361cd96a",
+    "lake-manifest.json": "48baf8c94dd7b7b42a1436656cf8c905a9c225ed07c3b4f8461f25c55200442b",
+    "lakefile.toml": "86323497d7f97d993ffb8a2447caee569f8685fd36fd8edfba118522d3e88789",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "cfee4962dfeabd5733d39e7a0f455eca2da8c5c87fdd1fe02ecf24a8285d0b6f",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ConditionalDriftTestPower.GaussianPaths.IsFeasible",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.GaussianPaths.endSum",
+        "details": [
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.GaussianPaths.pathSigma",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.GaussianPaths.region",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.IsLevelTest",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.IsNullLaw",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.IsRegime.mk",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.IsRegime.rec",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.WordDesign.radiusRatio",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at ENNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.WordDesign.radiusRatio",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.bestPower",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.clock",
+        "details": [
+          "Real.toNNReal",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.clockDensity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.clockDensity",
+        "details": [
+          "ENNReal.toNNReal",
+          "ENNReal.toReal",
+          "Real.toNNReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.crashFraction",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.crashFraction",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.curveDist",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.curveDist",
+        "details": [
+          "iSup",
+          "tsum"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.curveHausdorff",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.driftBound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.driftCap",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.driftCap",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.gaussian_model_well_defined",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.limitShift",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at NNReal",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.limitShift",
+        "details": [
+          "ENNReal.toNNReal",
+          "ENNReal.toReal",
+          "MeasureTheory.integral",
+          "Real.sqrt",
+          "Real.toNNReal",
+          "intervalIntegral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.lineSign",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.marked_word_power",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.sqrt",
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.noiseMean",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.noiseMean",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.normalQuantile",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.nullDensity",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.pairClock",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.power",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.rho",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.rho",
+        "details": [
+          "MeasureTheory.integral",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.secondMoment",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.signLaw",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.sign_drift_formula",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.sign_drift_formula",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.skellamProb",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at NNReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.supRadius",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConditionalDriftTestPower.tailMoment",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "ConditionalDriftTestPower.GaussianPaths.memLp_two": "∃ (S : ConditionalDriftTestPower.GaussianPaths) (z : ConditionalDriftTestPower.Score × ℕ) (t : NNReal), True",
+      "ConditionalDriftTestPower.gaussianPaths_exist": "True",
+      "ConditionalDriftTestPower.gaussian_model_well_defined": "∃ (S : ConditionalDriftTestPower.GaussianPaths) (ζ : ℝ) (_ : 0 < ζ) (lam : ENNReal) (ρ : ℝ) (_ : 0 < ρ ∧ ρ < 1), True",
+      "ConditionalDriftTestPower.marked_word_power": "∃ (S : ConditionalDriftTestPower.GaussianPaths) (α : ℝ) (ζ : ℝ) (_ : 0 < α ∧ α < 1) (_ : 0 < ζ), True",
+      "ConditionalDriftTestPower.record_power_curves": "∃ (d : ConditionalDriftTestPower.WordDesign) (α : ℝ) (ζ : ℝ), True",
+      "ConditionalDriftTestPower.sign_drift_formula": "∃ (d : ConditionalDriftTestPower.WordDesign) (τ : NNReal) (_ : ↑τ < √d.h) (t : Fin d.n), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ConditionalDriftTestPower.GaussianPaths.memLp_two": "a7f8d9323e6f5ab852f497f959707df929d0f410a4c42f60e1c8d6ba26fcce99",
+      "ConditionalDriftTestPower.gaussianPaths_exist": "ae6794c0683160b8f25e0f93b5e567e48202c5a150f290a296859a51a70de28f",
+      "ConditionalDriftTestPower.gaussian_model_well_defined": "7b2550cc9ff98b056eafc34ebebf827d8d70797313f139a2f9e44715a3ea1bae",
+      "ConditionalDriftTestPower.marked_word_power": "72d1e2a1267a41ac505d3123685076f20b8b1dcb6f77a82e27e78858dfc46d5d",
+      "ConditionalDriftTestPower.record_power_curves": "5d956761cd63be38f4b70e1ee469b898cdbe65fb94a594c610794904412193ac",
+      "ConditionalDriftTestPower.sign_drift_formula": "51dc3f3f2828281621e1f8398fe0f8c013c19095467a9115f47f965a2cd1bf4a"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ConditionalDriftTestPower"
+}

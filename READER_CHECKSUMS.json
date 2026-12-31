@@ -1,0 +1,1894 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "9e5c1449b514523b0cde49bb24957fa4247c16a8d7ec868fbdd1e7bd3f9d9c25",
+      "source_lines": 10,
+      "reader_sha256": "95c2b3c1e5847a0ae75ca27cf41f97fb31f9ed3ab96d55b5167b94b5d46d25c9",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ConditionalDriftTestPower/BrownianExistence.lean",
+      "source_sha256": "a9de9d4e931d2b93f8d267878447bbfe1591926a8b99f29bf9c651dd7b288a2c",
+      "source_lines": 41,
+      "reader_sha256": "a9de9d4e931d2b93f8d267878447bbfe1591926a8b99f29bf9c651dd7b288a2c",
+      "reader_lines": 41,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "2218c4fb1b7f4a2e92c4a61308f8283e01de6d19328969626d2dbcfd16d526e9",
+      "dossier_code_sha256": "09ea638633b9084cf53c6b2f397f87277aceb2a5ff942835b6312af207b64cc3",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/BrownianModification.lean",
+      "source_sha256": "a7425b451b811efc692e910ac20d36514558a3630051bee33d773984d026b7e8",
+      "source_lines": 203,
+      "reader_sha256": "a7425b451b811efc692e910ac20d36514558a3630051bee33d773984d026b7e8",
+      "reader_lines": 203,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f13381f48ebfe0a992d778bdb81d53ccbbc62d8dc216d4ae7eb40807aefdaa94",
+      "dossier_code_sha256": "f2806fce5044bb75e09623d43e28f77ae4397f79a5061d80389b7abbec7ee340",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/ClocksAsymp.lean",
+      "source_sha256": "d0cf21e7381bc10f39c24509fe2904563b1cd1ba97ff7862393b74dfca2fb226",
+      "source_lines": 174,
+      "reader_sha256": "d0cf21e7381bc10f39c24509fe2904563b1cd1ba97ff7862393b74dfca2fb226",
+      "reader_lines": 174,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "4a660a66c944b12d673934c645db7326d646e6e3a755864c552e292f144f41f0",
+      "dossier_code_sha256": "4935c48f68d406dff971547bb53788c08817ab08c3249732247f0fb0cc279eb3",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/ClocksAsympBasic.lean",
+      "source_sha256": "947116e97b1c6e4ea09ca8fa66a07139a0b68f4f6aa03c7e39803eb3a1e688ca",
+      "source_lines": 154,
+      "reader_sha256": "947116e97b1c6e4ea09ca8fa66a07139a0b68f4f6aa03c7e39803eb3a1e688ca",
+      "reader_lines": 154,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "01f7ccc87b16181ac3f8d30d71362815b559f69ed5eed984d63ac0307265293a",
+      "dossier_code_sha256": "614033a4648bef7a0ed8e583e23111949eae74f45708ddbfca0e98b8abe53663",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/ClocksEst2.lean",
+      "source_sha256": "f2c90a3ea4ef707111e94c8c2d3ae54f247b0c13794a9a8b49a237d37e9f2885",
+      "source_lines": 252,
+      "reader_sha256": "f2c90a3ea4ef707111e94c8c2d3ae54f247b0c13794a9a8b49a237d37e9f2885",
+      "reader_lines": 252,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "aac5ce4f98568b315b76a9170b0b7cfafb761e57b79a5851a8ac494f4eec1a2d",
+      "dossier_code_sha256": "b9a759f0ce5a928ec7fdcf583b03f2329f1450f801674197d812ff6b38bd0859",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/ClocksFinal.lean",
+      "source_sha256": "75f6d9a4eb3a1b3be8254a224259b83461582261d56084571028b6c7aea42a8e",
+      "source_lines": 164,
+      "reader_sha256": "75f6d9a4eb3a1b3be8254a224259b83461582261d56084571028b6c7aea42a8e",
+      "reader_lines": 164,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "763a4628ab30b7905977f5045cfd3a0c6688d056784c33a1ee30fb27efefb413",
+      "dossier_code_sha256": "06dfb6a4ace83f3322f6cc815f6723f61f2d86996637ac8688d7267f1e997377",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/ClocksSkellamFourier.lean",
+      "source_sha256": "9f3be03c15e3eb3962312613a9372ab5cd7a84689a9362ba91fabdbf5e777b56",
+      "source_lines": 151,
+      "reader_sha256": "9f3be03c15e3eb3962312613a9372ab5cd7a84689a9362ba91fabdbf5e777b56",
+      "reader_lines": 151,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "8f87c82eec59ead623f24569fcebe73d82bbde873c95c6a6c2b0e013f223aab7",
+      "dossier_code_sha256": "d7f5d5eb88265ca5b91db9bcb373b8c347d4d80ae48f6ab4f3d787f0cdbd943f",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/Defs.lean",
+      "source_sha256": "539021d13ac067337cbe8ea4f8f5368feb7d1e62b6fa526502b35b86c9a06c8a",
+      "source_lines": 441,
+      "reader_sha256": "539021d13ac067337cbe8ea4f8f5368feb7d1e62b6fa526502b35b86c9a06c8a",
+      "reader_lines": 441,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "3dc7e27310d42c6ad550d24c72df651f1323002090448d5c7c6f0e96b6603ee1",
+      "dossier_code_sha256": "b79e0b56873069d4aa7eb4b4b3f832f379cba9d541d9aa401d90d711a9918f41",
+      "dossier_doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "mod_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "mod_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "mod_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          143,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          152,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          174,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          196,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "mod_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/Densities.lean",
+      "source_sha256": "56cc15eca27b887b0c32315b6b76be4594aff627971cda1b3ef3619ea49b30d5",
+      "source_lines": 326,
+      "reader_sha256": "56cc15eca27b887b0c32315b6b76be4594aff627971cda1b3ef3619ea49b30d5",
+      "reader_lines": 326,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "612b353210d3c6add31c3d9b0813880ba402cf2aa4571ed6ab93ed7b1325f4dd",
+      "dossier_code_sha256": "4ed022fdb228200ba85684b569419741dc7b239f5e14fc2bed04d7ae77b19583",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/Eval.lean",
+      "source_sha256": "438702f0284f2aa7f55df0ce3a2eab021c225e918ec26bb707b62ec4203babbf",
+      "source_lines": 348,
+      "reader_sha256": "438702f0284f2aa7f55df0ce3a2eab021c225e918ec26bb707b62ec4203babbf",
+      "reader_lines": 348,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f6c72a1e88bc8fb0d5398e4ac5ca6e93196b799a6f6919bea64aefda5222c25d",
+      "dossier_code_sha256": "e96300fce4a79c6a814d12f4b14e8faa00b361444e514265025c73836ee01abe",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "mod_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/FiltersField.lean",
+      "source_sha256": "6c19199a26fc35148c5cc597834e81097fb4a2c5db652accd17652cd3f7fe15c",
+      "source_lines": 170,
+      "reader_sha256": "6c19199a26fc35148c5cc597834e81097fb4a2c5db652accd17652cd3f7fe15c",
+      "reader_lines": 170,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "0d1054b7ff094faa5dd2bd2ef3fab0ae91a9321a0b8e2023455c8d4c3a36fe15",
+      "dossier_code_sha256": "e7130e113cf446a093cbe0e7efcfdaf2a7f961952d576e78ec3c2d8045c22719",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/FiltersShift.lean",
+      "source_sha256": "775de18bd5ffc57280c7afd2ab31051f9008a296b0e934f358f962f70fe86d3d",
+      "source_lines": 158,
+      "reader_sha256": "775de18bd5ffc57280c7afd2ab31051f9008a296b0e934f358f962f70fe86d3d",
+      "reader_lines": 158,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7f796fbeca10969ea52838291c0ae655edd22d4e47f94805bb9fef1c7068d5ac",
+      "dossier_code_sha256": "8fca84b5a58d6b92d23bc407874cc09e7a851da43980bea3c0f7528d2c4a6951",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/FiltersStep.lean",
+      "source_sha256": "bc8658566f26349366d35663a98339016891612939bab410290bcfb9d1640e38",
+      "source_lines": 271,
+      "reader_sha256": "bc8658566f26349366d35663a98339016891612939bab410290bcfb9d1640e38",
+      "reader_lines": 271,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "be8a402d68828cbb2a8ad6bcfb873bafa8610c43afce2c01af0e31cbe331b9e3",
+      "dossier_code_sha256": "f3f26532a465e9b1785d84ae499b9716fd544a33662a4beb853bd3b809f3f942",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          139,
+          false,
+          "decl_doc"
+        ],
+        [
+          166,
+          false,
+          "decl_doc"
+        ],
+        [
+          202,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/HedgeCoef.lean",
+      "source_sha256": "3dc5d07576b4f8eb46ea6cc85b5e2ff8b0f3ba3af4a7ea0a31421876b271561a",
+      "source_lines": 251,
+      "reader_sha256": "3dc5d07576b4f8eb46ea6cc85b5e2ff8b0f3ba3af4a7ea0a31421876b271561a",
+      "reader_lines": 251,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "1353c2b794309f5e7a5135aea87029cff0f2e0556f3e4a60d301c2b710a569a9",
+      "dossier_code_sha256": "ce63424a245f4e44b6ceea86e16ef09a2d4a88f2f516758f823f2f0a420f685a",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/HedgeCompare.lean",
+      "source_sha256": "da51714f8ecc32225de3d8f8da669cf09836948124632d4005f0f1bef4f64036",
+      "source_lines": 287,
+      "reader_sha256": "da51714f8ecc32225de3d8f8da669cf09836948124632d4005f0f1bef4f64036",
+      "reader_lines": 287,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "390cab18af95a6e68f673492356bfddafcf6161939589ee77a28eb940ae5bef5",
+      "dossier_code_sha256": "ae24a089edd2b33387875d09f42f805ad0570d82883f8997be122430308d0d81",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          141,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/HedgeCut.lean",
+      "source_sha256": "602ffe2a4bdce799486a6055db953508df4756b43f9c8638e0a324f2d3d77da7",
+      "source_lines": 299,
+      "reader_sha256": "602ffe2a4bdce799486a6055db953508df4756b43f9c8638e0a324f2d3d77da7",
+      "reader_lines": 299,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "cb3a3ba046c985d069b9c6e402b9d392e68610c319e6a508a3010ac910ca720f",
+      "dossier_code_sha256": "87d3c1fbbf5b715c3b3736ba887ff5c9aeadc0df20199b1058b46c4797cdbf18",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/Increments.lean",
+      "source_sha256": "9662db4c885efb70a948725b168906cdd2a7c939d9c0433002f40c9d31ede348",
+      "source_lines": 522,
+      "reader_sha256": "9662db4c885efb70a948725b168906cdd2a7c939d9c0433002f40c9d31ede348",
+      "reader_lines": 522,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7d9b9798b6457880a0acf838842b50f9a55c7a3e3b8e41eacbe754f468e981bf",
+      "dossier_code_sha256": "35509928ec56b590b2029d4ac6cca7378251a2332f9cfc86c7f8c8a9037d662f",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/Recipes.lean",
+      "source_sha256": "909d7f3876535438a424479cfcf7fe7c731673aaa187f9a6e8460d396a21e036",
+      "source_lines": 445,
+      "reader_sha256": "909d7f3876535438a424479cfcf7fe7c731673aaa187f9a6e8460d396a21e036",
+      "reader_lines": 445,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "ce64f4ed5a9b9dfbc508b97a74df407d7699a9edf9a13164673de3ace0ab4637",
+      "dossier_code_sha256": "6a59a0c9e530bd4f35555fd42bfaf411052f8da9f497edf8ad459ad37e8daaad",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          357,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/Sanity.lean",
+      "source_sha256": "bf81fa674a015daa94baed6014c9138892cabefb0bff81243767b4906c36a869",
+      "source_lines": 1124,
+      "reader_sha256": "bf81fa674a015daa94baed6014c9138892cabefb0bff81243767b4906c36a869",
+      "reader_lines": 1124,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "a299aad85b3ad6a1b80a8a7f3e69fa6a509f731d68ad898b872f665696aca900",
+      "dossier_code_sha256": "324f73986cf9f1c8ba4d98d2bf18610d96bc280028064cbeaea89792f85a359b",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "mod_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "mod_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          172,
+          false,
+          "decl_doc"
+        ],
+        [
+          176,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          232,
+          false,
+          "mod_doc"
+        ],
+        [
+          232,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          260,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          278,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          370,
+          false,
+          "decl_doc"
+        ],
+        [
+          374,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          404,
+          false,
+          "decl_doc"
+        ],
+        [
+          421,
+          false,
+          "decl_doc"
+        ],
+        [
+          431,
+          false,
+          "decl_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          458,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          487,
+          false,
+          "decl_doc"
+        ],
+        [
+          490,
+          false,
+          "decl_doc"
+        ],
+        [
+          497,
+          false,
+          "decl_doc"
+        ],
+        [
+          516,
+          false,
+          "mod_doc"
+        ],
+        [
+          522,
+          false,
+          "decl_doc"
+        ],
+        [
+          527,
+          false,
+          "decl_doc"
+        ],
+        [
+          529,
+          false,
+          "decl_doc"
+        ],
+        [
+          530,
+          false,
+          "decl_doc"
+        ],
+        [
+          531,
+          false,
+          "decl_doc"
+        ],
+        [
+          543,
+          false,
+          "decl_doc"
+        ],
+        [
+          561,
+          false,
+          "mod_doc"
+        ],
+        [
+          563,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          571,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "decl_doc"
+        ],
+        [
+          588,
+          false,
+          "decl_doc"
+        ],
+        [
+          615,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ],
+        [
+          652,
+          false,
+          "decl_doc"
+        ],
+        [
+          657,
+          false,
+          "decl_doc"
+        ],
+        [
+          681,
+          false,
+          "mod_doc"
+        ],
+        [
+          683,
+          false,
+          "decl_doc"
+        ],
+        [
+          695,
+          false,
+          "mod_doc"
+        ],
+        [
+          702,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          733,
+          false,
+          "decl_doc"
+        ],
+        [
+          737,
+          false,
+          "mod_doc"
+        ],
+        [
+          737,
+          false,
+          "decl_doc"
+        ],
+        [
+          746,
+          false,
+          "decl_doc"
+        ],
+        [
+          754,
+          false,
+          "decl_doc"
+        ],
+        [
+          761,
+          false,
+          "decl_doc"
+        ],
+        [
+          777,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/Wiener.lean",
+      "source_sha256": "0a80c8fb6bcf077b303a236b270606759fbac083e48bf75fb9f18491b2aa9ba0",
+      "source_lines": 232,
+      "reader_sha256": "0a80c8fb6bcf077b303a236b270606759fbac083e48bf75fb9f18491b2aa9ba0",
+      "reader_lines": 232,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c33dfe18da5f9f275407097620b9ca57014ba82d44400ddda2e81f2f3d24d332",
+      "dossier_code_sha256": "2ac9d7196018f46cbe282f9dba531993fe983563eeba06538337cfe242b352db",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/WienerIso.lean",
+      "source_sha256": "9a4e0a3d92a2333f96a0398f0a79dc2a3853e0fee9774e19c147fcffd9e2c91e",
+      "source_lines": 281,
+      "reader_sha256": "9a4e0a3d92a2333f96a0398f0a79dc2a3853e0fee9774e19c147fcffd9e2c91e",
+      "reader_lines": 281,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "5223829b8e884f55f75f42721cf752f5896f89cb492ec7ba1b0b727d0a70b01c",
+      "dossier_code_sha256": "bae303aab25134af61b68d2f82f32ccd08efe387cc8b9caedbfa6ad42ebe45df",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          168,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConditionalDriftTestPower/fidelity-packet-record.json",
+      "source_sha256": "40c07608ceff4a82248718ce62cac9e65feb1dd14dc6cf3b6ba968dcf77c7f05",
+      "source_lines": 380,
+      "reader_sha256": "d9e5fbc29c919529d31a0d0df797f6f1d0dc338485e96d4528d3ff22ac6fc944",
+      "reader_lines": 375,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ConditionalDriftTestPower/fidelity.json",
+      "source_sha256": "4ccadb94977cc1ced5ef620edc508e604be97c47cb5c335034c1833c7a8a2d27",
+      "source_lines": 1135,
+      "reader_sha256": "6889d7c158538347a6314d9e14075f69848df932f3311709e1556b69f0aee702",
+      "reader_lines": 1117,
+      "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
+    },
+    {
+      "path": "ConditionalDriftTestPower/receipt.json",
+      "source_sha256": "aa6ddf1c780345a92f7dc1a54ed177467b177d89d3fc8df594886cfcd346b62f",
+      "source_lines": 12687,
+      "reader_sha256": "c44a0fd81cb919851d8cd3baa3a3ff72322459f7945b012625b844afb763f268",
+      "reader_lines": 11763,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "16ab62025680bf89440e9e4efc8a157207ccc7545022aa230db845e9d19228a4",
+      "source_lines": 227,
+      "reader_sha256": "5513a2836fc567b00dee656af5f3e485791a92d1bfef55b9e446aeb4c0182d06",
+      "reader_lines": 229,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "9d7656f5fd0d2638f219c3d6e4aac455a4c2b591f3667d469bb52ee5a307888f",
+      "source_lines": 395,
+      "reader_sha256": "44cbe3266e0175c94a92f680e92633e74228c24cb21fffe00190e7d0cf80ac4e",
+      "reader_lines": 396,
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "a23fdfceb3cdf78fe52828ad9d7ff7acc8c9d6b97247ffb8c5b4f597c563b0dc",
+      "source_lines": 92,
+      "reader_sha256": "c7e35dfbf81056eb40fbd1d27d7cc5db99a2e8e525b06fd71bb37c6f4964809c",
+      "reader_lines": 94,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

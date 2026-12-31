@@ -1,0 +1,1117 @@
+{
+  "schema_version": 2,
+  "discipline": "econ-finance",
+  "sources_sha256": "cb6d4da305141699d4aa4ca5bff898e421f8e44df38cb88a5e6edd4f218dfd3a",
+  "scope": {
+    "axiom_reports": 1462,
+    "compared_theorems": 5,
+    "supporting": 1457,
+    "note": "ConditionalDriftTestPower/Verify.lean runs #print axioms on 1,462 declarations: the 5 library theorems that prove the statements compared in Challenge.lean and 1,457 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. In this record `is_main` marks claims C5 to C9, the five conclusions of the single theorem marked_word_power. The companion paper counts its main results in its own list, where these five conclusions form one main result, its main theorem. After the audit, AI systems corrected the wording of this record. Each new passage was then read by an AI system in a separate session that had not written it."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "informal_statement": "The power curve of phi is the function tau ->\nE_{P_{min(tau,sqrt(h))}}phi on [0,infinity), and A_N is the set of power curves of all level-alpha\ntests. [...] Curves are elements of C([0,infinity),[0,1]).",
+      "lean_theorem": "ConditionalDriftTestPower.record_power_curves",
+      "lean_statement_sha256": "5d956761cd63be38f4b70e1ee469b898cdbe65fb94a594c610794904412193ac",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "justification": "ConditionalDriftTestPower.record_power_curves produces a continuous curve for each level test and bounds every member pointwise. ConditionalDriftTestPower.recordCurves requires one test for the entire curve, and ConditionalDriftTestPower.noiseMean applies the strength cap before taking the square root.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.record_power_curves_nonvacuous"
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "informal_statement": "Write d_t=E_{P_tau}[S_t | past]. For theta<1,\nd_t=theta tanh(T_t atanh(theta)), where T_t is the sum of the S_i over 1<=i<t with W_i=W_t.",
+      "lean_theorem": "ConditionalDriftTestPower.sign_drift_formula",
+      "lean_statement_sha256": "51dc3f3f2828281621e1f8398fe0f8c013c19095467a9115f47f965a2cd1bf4a",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "justification": "ConditionalDriftTestPower.sign_drift_formula identifies the conditional sign expectation almost surely at each time for 0 ≤ τ < √h. ConditionalDriftTestPower.wordScore counts earlier matching words with their emitted signs. The strict inequality keeps the inverse hyperbolic tangent in its domain.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.sign_drift_formula_nonvacuous"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "informal_statement": "Under a reference law G observe independent processes B_j and\nC_j, each a standard Brownian motion run at time A_j(x).",
+      "lean_theorem": "ConditionalDriftTestPower.gaussianPaths_exist",
+      "lean_statement_sha256": "ae6794c0683160b8f25e0f93b5e567e48202c5a150f290a296859a51a70de28f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "inapplicable",
+      "justification": "ConditionalDriftTestPower.gaussianPaths_exist constructs independent driving motions on a product probability space in universe zero. ConditionalDriftTestPower.GaussianPaths.path evaluates them at the deterministic channel times, yielding both observed families."
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "informal_statement": "\"let Z(u,w)=exp(...)\", \"Let\nL_tau=exp(tau Y-tau^2/2) with Y=rho sum_j B_j(1)+sigma sum_j C_j(1)\", and \"The set A^G_{lambda,rho}\nconsists of the curves tau -> E_G[f L_tau]\".",
+      "lean_theorem": "ConditionalDriftTestPower.gaussian_model_well_defined",
+      "lean_statement_sha256": "7b2550cc9ff98b056eafc34ebebf827d8d70797313f139a2f9e44715a3ea1bae",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "justification": "ConditionalDriftTestPower.gaussian_model_well_defined gives total clock mass one, L² summability for both scores, integrability and unit mass of the simple null tilts and alternative densities, and continuous [0,1]-valued curves for all feasible tests. ConditionalDriftTestPower.GaussianPaths.IsFeasible uses observed paths and bounds the price field alone in the size constraint.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.gaussian_model_well_defined_nonvacuous"
+    },
+    {
+      "id": "S1",
+      "claim_id": "S1",
+      "informal_statement": "For every space `GaussianPaths`, both kinds of process, every natural number `k` and every time `t ≥ 0`, the value at time `t` of the driving Brownian motion with that kind and index `k` has finite second moment.",
+      "lean_theorem": "ConditionalDriftTestPower.GaussianPaths.memLp_two",
+      "lean_statement_sha256": "a7f8d9323e6f5ab852f497f959707df929d0f410a4c42f60e1c8d6ba26fcce99",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "witness_coverage": "required",
+      "justification": "ConditionalDriftTestPower.GaussianPaths.memLp_two proves square integrability from each one-time Gaussian law for either score, every natural index and every nonnegative time. This supports C4. Summability over channels is a separate assertion of ConditionalDriftTestPower.gaussian_model_well_defined.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.memLp_two_nonvacuous"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "informal_statement": "For all m>=1, n>=2, every 0<=tau<=sqrt(h), every r in R_N, and\nevery function phi of the record with values in [0,1] whose expectation is at most alpha under every\nmartingale law, E_{P_tau} phi <= alpha + E_{P_tau} min(1, sum_{t=1}^n p_t(r)), where p_t(r) = rho_N\nsqrt(v_N)|d_t| / (r + rho_N sqrt(v_N)|d_t|). [Theorem context: Fix 0 < α < 1 and ζ > 0. (A) For every design with m ≥ 1 and n ≥ 2, every 0 ≤ τ ≤ √h, every allowed magnitude r and every measurable φ with values in [0, 1] and mean at most α under every martingale law, the mean of φ under the alternative at τ is at most α + E min(1, ∑ p_t(r)), with E under the same law and p_t(r) = ρ_N √v_N |d_t| / (r + ρ_N √v_N |d_t|). If the allowed magnitudes are unbounded, the best power is α for every 0 ≤ τ ≤ √h. (B) Along every sequence of designs with m, n, h → ∞ and n/2^m → λ ∈ [0, ∞], if M_N/√(v_N min(n, h)) → ∞, then the supremum over 0 ≤ τ ≤ T of |β_N(τ) - α| tends to 0 for every finite T ≥ 0. (C) Along every such sequence, if M_N/√(v_N min(n, h)) → 0, ρ_N → ρ ∈ (0, 1) and the limit as K → ∞ of limsup_N E[(R²/v_N) 1{R² > K v_N}] is 0, then the closed sets of record power curves converge in Hausdorff distance to the closed set of Gaussian power curves, and β_N(τ) → Φ(Φ⁻¹(α) + s_λ(τ)) for every τ ≥ 0. Here s_0(τ) = (ρτ - ζ)_+, s_∞(τ) = ρτ, and for 0 < λ < ∞, s_λ(τ) ≥ 0 satisfies s_λ(τ)² = (2/λ) ∫₀¹ E[(ρτ|U_(λx)| - ζ)_+²] dx, where U_y is the difference of two independent Poisson variables of mean y/2 each.]",
+      "lean_theorem": "ConditionalDriftTestPower.marked_word_power",
+      "lean_statement_sha256": "72d1e2a1267a41ac505d3123685076f20b8b1dcb6f77a82e27e78858dfc46d5d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "justification": "The first part of ConditionalDriftTestPower.marked_word_power uses ConditionalDriftTestPower.power_le_crashFraction for every allowed r, including uncharged values, and every strength through √h. Under the source’s explicit measurable-function convention, ConditionalDriftTestPower.IsTest and the martingale size premise suffice. The expectation under the alternative caps the sum as a whole.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.marked_word_power_nonvacuous"
+    },
+    {
+      "id": "C6",
+      "claim_id": "C6",
+      "informal_statement": "In particular, if M_N is infinite then beta_N(tau)=alpha\nexactly, at every finite m,n and every 0<=tau<=sqrt(h). [Theorem context: Fix 0 < α < 1 and ζ > 0. (A) For every design with m ≥ 1 and n ≥ 2, every 0 ≤ τ ≤ √h, every allowed magnitude r and every measurable φ with values in [0, 1] and mean at most α under every martingale law, the mean of φ under the alternative at τ is at most α + E min(1, ∑ p_t(r)), with E under the same law and p_t(r) = ρ_N √v_N |d_t| / (r + ρ_N √v_N |d_t|). If the allowed magnitudes are unbounded, the best power is α for every 0 ≤ τ ≤ √h. (B) Along every sequence of designs with m, n, h → ∞ and n/2^m → λ ∈ [0, ∞], if M_N/√(v_N min(n, h)) → ∞, then the supremum over 0 ≤ τ ≤ T of |β_N(τ) - α| tends to 0 for every finite T ≥ 0. (C) Along every such sequence, if M_N/√(v_N min(n, h)) → 0, ρ_N → ρ ∈ (0, 1) and the limit as K → ∞ of limsup_N E[(R²/v_N) 1{R² > K v_N}] is 0, then the closed sets of record power curves converge in Hausdorff distance to the closed set of Gaussian power curves, and β_N(τ) → Φ(Φ⁻¹(α) + s_λ(τ)) for every τ ≥ 0. Here s_0(τ) = (ρτ - ζ)_+, s_∞(τ) = ρτ, and for 0 < λ < ∞, s_λ(τ) ≥ 0 satisfies s_λ(τ)² = (2/λ) ∫₀¹ E[(ρτ|U_(λx)| - ζ)_+²] dx, where U_y is the difference of two independent Poisson variables of mean y/2 each.]",
+      "lean_theorem": "ConditionalDriftTestPower.marked_word_power",
+      "lean_statement_sha256": "72d1e2a1267a41ac505d3123685076f20b8b1dcb6f77a82e27e78858dfc46d5d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "justification": "The second finite assertion of ConditionalDriftTestPower.marked_word_power uses ConditionalDriftTestPower.beta_eq_of_unbounded for the supremum over the full allowed set. The upper bound passes to arbitrarily large r and the constant test at α gives the reverse inequality, including at √h.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.marked_word_power_nonvacuous"
+    },
+    {
+      "id": "C7",
+      "claim_id": "C7",
+      "informal_statement": "Along every sequence with m,n,h -> infinity and n/D ->\nlambda in [0,infinity], if M_N/sqrt(v_N min(n,h)) -> infinity, then sup_{0<=tau<=T}\n|beta_N(tau)-alpha| -> 0 for every finite T>=0. [Theorem context: Fix 0 < α < 1 and ζ > 0. (A) For every design with m ≥ 1 and n ≥ 2, every 0 ≤ τ ≤ √h, every allowed magnitude r and every measurable φ with values in [0, 1] and mean at most α under every martingale law, the mean of φ under the alternative at τ is at most α + E min(1, ∑ p_t(r)), with E under the same law and p_t(r) = ρ_N √v_N |d_t| / (r + ρ_N √v_N |d_t|). If the allowed magnitudes are unbounded, the best power is α for every 0 ≤ τ ≤ √h. (B) Along every sequence of designs with m, n, h → ∞ and n/2^m → λ ∈ [0, ∞], if M_N/√(v_N min(n, h)) → ∞, then the supremum over 0 ≤ τ ≤ T of |β_N(τ) - α| tends to 0 for every finite T ≥ 0. (C) Along every such sequence, if M_N/√(v_N min(n, h)) → 0, ρ_N → ρ ∈ (0, 1) and the limit as K → ∞ of limsup_N E[(R²/v_N) 1{R² > K v_N}] is 0, then the closed sets of record power curves converge in Hausdorff distance to the closed set of Gaussian power curves, and β_N(τ) → Φ(Φ⁻¹(α) + s_λ(τ)) for every τ ≥ 0. Here s_0(τ) = (ρτ - ζ)_+, s_∞(τ) = ρτ, and for 0 < λ < ∞, s_λ(τ) ≥ 0 satisfies s_λ(τ)² = (2/λ) ∫₀¹ E[(ρτ|U_(λx)| - ζ)_+²] dx, where U_y is the difference of two independent Poisson variables of mean y/2 each.]",
+      "lean_theorem": "ConditionalDriftTestPower.marked_word_power",
+      "lean_statement_sha256": "72d1e2a1267a41ac505d3123685076f20b8b1dcb6f77a82e27e78858dfc46d5d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "justification": "ConditionalDriftTestPower.marked_word_power applies ConditionalDriftTestPower.no_power_beyond to every sequence satisfying the regime and diverging radius ratio. It controls the supremum of absolute errors on every closed finite strength interval including T = 0, with neither a tail condition nor a correlation limit.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.marked_word_power_nonvacuous"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "informal_statement": "Along every sequence with m,n,h -> infinity\nand n/D -> lambda in [0,infinity], if M_N/sqrt(v_N min(n,h)) -> 0, rho_N -> rho in (0,1), and\nlim_{K->infinity} limsup_N E_{nu_N}[(R^2/v_N) 1{R^2>K v_N}] = 0, then the record power-curve sets A_N\nconverge in Hausdorff distance to the Gaussian set A^G_{lambda,rho}. [Theorem context: Fix 0 < α < 1 and ζ > 0. (A) For every design with m ≥ 1 and n ≥ 2, every 0 ≤ τ ≤ √h, every allowed magnitude r and every measurable φ with values in [0, 1] and mean at most α under every martingale law, the mean of φ under the alternative at τ is at most α + E min(1, ∑ p_t(r)), with E under the same law and p_t(r) = ρ_N √v_N |d_t| / (r + ρ_N √v_N |d_t|). If the allowed magnitudes are unbounded, the best power is α for every 0 ≤ τ ≤ √h. (B) Along every sequence of designs with m, n, h → ∞ and n/2^m → λ ∈ [0, ∞], if M_N/√(v_N min(n, h)) → ∞, then the supremum over 0 ≤ τ ≤ T of |β_N(τ) - α| tends to 0 for every finite T ≥ 0. (C) Along every such sequence, if M_N/√(v_N min(n, h)) → 0, ρ_N → ρ ∈ (0, 1) and the limit as K → ∞ of limsup_N E[(R²/v_N) 1{R² > K v_N}] is 0, then the closed sets of record power curves converge in Hausdorff distance to the closed set of Gaussian power curves, and β_N(τ) → Φ(Φ⁻¹(α) + s_λ(τ)) for every τ ≥ 0. Here s_0(τ) = (ρτ - ζ)_+, s_∞(τ) = ρτ, and for 0 < λ < ∞, s_λ(τ) ≥ 0 satisfies s_λ(τ)² = (2/λ) ∫₀¹ E[(ρτ|U_(λx)| - ζ)_+²] dx, where U_y is the difference of two independent Poisson variables of mean y/2 each.]",
+      "lean_theorem": "ConditionalDriftTestPower.marked_word_power",
+      "lean_statement_sha256": "72d1e2a1267a41ac505d3123685076f20b8b1dcb6f77a82e27e78858dfc46d5d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "justification": "ConditionalDriftTestPower.marked_word_power uses ConditionalDriftTestPower.sharp_limit with the vanishing ratio, interior correlation limit and ConditionalDriftTestPower.HasNegligibleTails in the prescribed order. It gives two-sided Hausdorff convergence of the closures for every Gaussian realization. ConditionalDriftTestPower.Sanity.curveDist_tendsto_iff identifies convergence on the stated curve space.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.marked_word_power_nonvacuous"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "informal_statement": "In particular beta_N(tau) -> Phi(Phi^{-1}(alpha)+s_lambda(tau))\nfor every fixed tau>=0, where s_0=(rho tau-zeta)_+, s_infinity=rho tau, and for 0<lambda<infinity,\ns_lambda(tau)>=0 satisfies s_lambda(tau)^2=(2/lambda) integral_0^1 E[(rho tau\n|U_{lambda x}|-zeta)_+^2] dx. [Theorem context: Fix 0 < α < 1 and ζ > 0. (A) For every design with m ≥ 1 and n ≥ 2, every 0 ≤ τ ≤ √h, every allowed magnitude r and every measurable φ with values in [0, 1] and mean at most α under every martingale law, the mean of φ under the alternative at τ is at most α + E min(1, ∑ p_t(r)), with E under the same law and p_t(r) = ρ_N √v_N |d_t| / (r + ρ_N √v_N |d_t|). If the allowed magnitudes are unbounded, the best power is α for every 0 ≤ τ ≤ √h. (B) Along every sequence of designs with m, n, h → ∞ and n/2^m → λ ∈ [0, ∞], if M_N/√(v_N min(n, h)) → ∞, then the supremum over 0 ≤ τ ≤ T of |β_N(τ) - α| tends to 0 for every finite T ≥ 0. (C) Along every such sequence, if M_N/√(v_N min(n, h)) → 0, ρ_N → ρ ∈ (0, 1) and the limit as K → ∞ of limsup_N E[(R²/v_N) 1{R² > K v_N}] is 0, then the closed sets of record power curves converge in Hausdorff distance to the closed set of Gaussian power curves, and β_N(τ) → Φ(Φ⁻¹(α) + s_λ(τ)) for every τ ≥ 0. Here s_0(τ) = (ρτ - ζ)_+, s_∞(τ) = ρτ, and for 0 < λ < ∞, s_λ(τ) ≥ 0 satisfies s_λ(τ)² = (2/λ) ∫₀¹ E[(ρτ|U_(λx)| - ζ)_+²] dx, where U_y is the difference of two independent Poisson variables of mean y/2 each.]",
+      "lean_theorem": "ConditionalDriftTestPower.marked_word_power",
+      "lean_statement_sha256": "72d1e2a1267a41ac505d3123685076f20b8b1dcb6f77a82e27e78858dfc46d5d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "witness_coverage": "required",
+      "justification": "Under the same hypotheses as C8, ConditionalDriftTestPower.marked_word_power gives the normal quantile plus shift formula at each fixed nonnegative strength. ConditionalDriftTestPower.driftShift_eq_limitShift identifies the nonnegative root in the interior and both endpoint formulas. ConditionalDriftTestPower.normalCDF_normalQuantile validates the inverse for the stated levels.",
+      "nonvacuous_witness": "ConditionalDriftTestPower.Sanity.marked_word_power_nonvacuous"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.IsFeasible",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.GaussianPaths.IsFeasible, path measurability implies ambient measurability by ConditionalDriftTestPower.pathSigma_le. The bounded test times the integrable tilt is integrable by ConditionalDriftTestPower.integrable_test_mul and ConditionalDriftTestPower.memLp_nullDensity."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.GaussianPaths.altDensity, the quadratic correction is a real square divided by the nonzero real constant two."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.GaussianPaths.altDensity, the correlation in ConditionalDriftTestPower.gaussian_model_well_defined and part (C) lies strictly between zero and one, so the radicand 1 − ρ² is positive."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.endSum",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.GaussianPaths.endSum, ConditionalDriftTestPower.summable_endSum gives summability in L² for either score. The individual moment bound alone would not justify this series."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.pathSigma",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.GaussianPaths.pathSigma, the supremum in the complete lattice of measurable spaces generates exactly the observation sigma-algebra. ConditionalDriftTestPower.pathSigma_le places it inside the ambient sigma-algebra."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.region",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.GaussianPaths.region, the test is measurable and bounded by one. ConditionalDriftTestPower.memLp_altDensity gives an L² density and ConditionalDriftTestPower.integrable_test_mul justifies its product with the test."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsLevelTest",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.IsLevelTest, each quantified null law is a probability. ConditionalDriftTestPower.IsTest.integrable applies to the measurable, bounded test."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsNullLaw",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.IsNullLaw, conditioning an integrable square on the past gives a nonnegative value almost surely. The probability law is finite on the past and ConditionalDriftTestPower.pastSigma_le justifies the conditioning."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsRegime.mk",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.IsRegime.mk, the constructor records density convergence in extended nonnegative arithmetic. The denominator 2^m is positive and finite at each index."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsRegime.rec",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.IsRegime.rec, the recursor carries the same density field. Its extended quotient by a finite power of two preserves noninteger values."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.WordDesign.radiusRatio",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.WordDesign.radiusRatio, ConditionalDriftTestPower.secondMoment_pos and ConditionalDriftTestPower.WordDesign.h_pos give a finite positive normalizer since the design length is at least two. An infinite supremum stays infinite."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.WordDesign.radiusRatio",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.WordDesign.radiusRatio, both factors under the root are positive by ConditionalDriftTestPower.secondMoment_pos and ConditionalDriftTestPower.shortClock_pos for the design sequence."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.bestPower",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.bestPower, at the claimed levels ConditionalDriftTestPower.isLevelTest_const supplies a candidate, and ConditionalDriftTestPower.power_mem bounds all candidate values by one, so the real supremum is genuine."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.clock",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.clock, ConditionalDriftTestPower.intervalIntegrable_clockDensity and ConditionalDriftTestPower.clockDensity_nonneg justify integration over the model intervals. ConditionalDriftTestPower.coe_clock identifies the converted value with that integral."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.clockDensity",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.clockDensity, the reciprocal of λ occurs in the interior branch alone, where conversion gives a strictly positive finite real."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.clockDensity",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.clockDensity, the endpoint guard handles zero and infinity before conversion. For the integration times in [0,1], conversion of x preserves its value."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.crashFraction",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.crashFraction, ConditionalDriftTestPower.WordDesign.integral_law_eq and ConditionalDriftTestPower.WordDesign.integral_law_nonneg give a nonnegative numerator. Adding an allowed r makes the denominator strictly positive."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.crashFraction",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.crashFraction, the design moment is positive by ConditionalDriftTestPower.secondMoment_pos. The conditional sign mean has the bounded version supplied by ConditionalDriftTestPower.signDrift_ae and ConditionalDriftTestPower.abs_drift_le."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.curveDist",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.curveDist, the geometric weights use real division by two and start at one half."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.curveDist",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.curveDist, each window is compact and contains zero. On [0,1]-valued curves its supremum is at most one, and ConditionalDriftTestPower.summable_curveDist gives summability."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.curveHausdorff",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.curveHausdorff, this infimum is extended, so lack of a radius gives infinity. Constant tests give nonempty sets and ConditionalDriftTestPower.isClosed_curveSpace and ConditionalDriftTestPower.curveDist_le_one make radius one sufficient for their closures."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.driftBound",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.driftBound, interior division is by a channel index at least one. The zero and infinite density cases select constants directly."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.driftCap",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.driftCap, on designs ConditionalDriftTestPower.WordDesign.h_pos gives a nonzero square root for the divisor, independently of ζ."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.driftCap",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.driftCap, the clock is positive for the design sizes by ConditionalDriftTestPower.pairClock_pos, so taking its real square root is valid."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.gaussian_model_well_defined",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.gaussian_model_well_defined, the statement asserts integrability alongside each unit mean. For the region curves ConditionalDriftTestPower.integrable_test_mul also supplies integrability after multiplication by a feasible test."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.limitShift",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.limitShift, the Poisson parameters use division by two in the nonnegative reals. The factor 2/λ appears solely for positive finite λ."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.limitShift",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.limitShift, in the interior the conversion of λ is exact and x lies in [0,1]. The squared payoff is bounded by (ρτ)² times the squared count difference, whose mean is λx by ConditionalDriftTestPower.Wiener.integral_diff_sq. ConditionalDriftTestPower.Filters.driftShift_interior identifies the integral expression with a squared norm."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.lineSign",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.lineSign, natural subtraction p − m is evaluated for a recorded sign after the initial segment, where p ≥ m. For a word the positions t + k stay below m + n."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.marked_word_power",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.marked_word_power, ConditionalDriftTestPower.IsTest.integrable and ConditionalDriftTestPower.crashFraction_ae justify the integrals, with the capped sum bounded by one. ConditionalDriftTestPower.WordDesign.h_pos validates the root. Each strength window contains zero and the absolute power errors are bounded by one."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.noiseMean",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.noiseMean, the design denominator is positive by ConditionalDriftTestPower.WordDesign.h_pos. A zero clock for unrestricted sizes would give zero."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.noiseMean",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.noiseMean, ConditionalDriftTestPower.noiseMean_mem_Icc controls the capped root. For a design the inner root is positive and the ratio lies between zero and one."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.normalQuantile",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.normalQuantile, the normal tails give a nonempty set bounded below at each interior level. ConditionalDriftTestPower.normalCDF_normalQuantile verifies the inverse identity."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.nullDensity",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.nullDensity, the exponent deducts half the combined energy using the fixed nonzero real divisor two."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.pairClock",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.pairClock, the denominator is twice a power of two in the reals, positive for every natural word length."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.power",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.power, ConditionalDriftTestPower.isProbabilityMeasure_alternativeLaw supplies the probability law and ConditionalDriftTestPower.IsTest.integrable supplies integrability for each test."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.rho",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.rho, ConditionalDriftTestPower.secondMoment_pos ensures the design normalization divides by a strictly positive square root."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.rho",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.rho, the design square is integrable, hence the coordinate is integrable on this probability space. ConditionalDriftTestPower.secondMoment_pos ensures a positive radicand."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.secondMoment",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.secondMoment, the finite moment field of ConditionalDriftTestPower.WordDesign is precisely integrability of the squared coordinate, excluding the integral fallback."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.signLaw",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.signLaw, both atomic weights use real division by two. ConditionalDriftTestPower.noiseMean_mem_Icc ensures nonnegative weights summing to one, including at full strength."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.sign_drift_formula",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.sign_drift_formula, the strict strength inequality forces √h > τ ≥ 0, so the real divisor is positive."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.sign_drift_formula",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.sign_drift_formula, the quotient lies in [0,1), keeping its root inside the ordinary inverse hyperbolic tangent domain. ConditionalDriftTestPower.signDrift_ae_tanh uses this strict inequality."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.skellamProb",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.skellamProb, both Poisson means are half the nonnegative parameter, and the divisor is the nonzero constant two. At zero the laws are concentrated at zero."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.supRadius",
+      "kind": "junk_value_api",
+      "justification": "For ConditionalDriftTestPower.supRadius, the extended supremum includes all allowed magnitudes even at zero probability. Designs have a nonempty positive set, and an unbounded set gives infinity."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.tailMoment",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.tailMoment, ConditionalDriftTestPower.secondMoment_pos gives a positive real denominator on each design. Integrating the normalized square over the strict tail gives at most its full integral, one."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.GaussianPaths.altDensity, both the variance complement and the subtraction in the exponent are real."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsRegime",
+      "kind": "division_operator",
+      "justification": "For ConditionalDriftTestPower.IsRegime, the density field divides in the extended nonnegative reals by a finite positive power of two."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.SimpleField.energy",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.SimpleField.energy, the clock values are coerced to reals before subtraction, yielding real clock increments."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.SimpleField.integral",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.SimpleField.integral, both path values are real and a falling increment retains its negative sign."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.curveDist",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.curveDist, pointwise real subtraction precedes the absolute value on each compact window."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.limitShift",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.limitShift, both count coordinates are cast to reals before subtraction. The subtraction of ζ is real and the positive part is explicit."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.marked_word_power",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.marked_word_power, the absolute power error uses real subtraction, so deviations of either sign contribute."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.nullDensity",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.nullDensity, the half-energy is subtracted in the reals and the exponent may be negative."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.pairClock",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.pairClock, the cast of n to the reals precedes subtraction of one, even for n = 0."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.signLaw",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.signLaw, the difference 1 − θ is real. The later nonnegative conversion is explicit and preserves the weight for noise means in [0,1]."
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.skellamProb",
+      "kind": "nat_truncating_sub",
+      "justification": "For ConditionalDriftTestPower.skellamProb, the coordinates are cast to integers before subtraction. Both orders of the counts contribute to an absolute difference."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ConditionalDriftTestPower.GaussianPaths",
+      "discipline": "econ-finance",
+      "canonical_reference": "Karatzas and Shreve, Brownian Motion and Stochastic Calculus, Springer, chapter 2 (Brownian motion). This work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.GaussianPaths packages a probability space and measurable coordinates of real Brownian motions indexed by score and natural number. The entire family of random paths is independent."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.Score",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.Score distinguishes the price and orthogonal coordinates by two constructors."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.limitShift",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, part (C), limiting best power.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.limitShift returns max(ρτ − ζ, 0) at λ = 0, ρτ at λ = ∞ and the square root of 2/λ times the integrated expected squared positive part of ρτ times the absolute Poisson difference minus ζ otherwise. It takes arbitrary real ζ and ρ."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.normalQuantile",
+      "discipline": "econ-finance",
+      "canonical_reference": "van der Vaart, Asymptotic Statistics, Cambridge University Press, chapter 21 (quantiles). This work, main statement, part (C), limiting best power.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.normalQuantile takes the real infimum of the x with b ≤ Φ(x). Its argument is unrestricted, so an empty or unbounded-below set gives zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.normalCDF",
+      "discipline": "econ-finance",
+      "canonical_reference": "Casella and Berger, Statistical Inference, Duxbury, chapter 3 (normal family). This work, main statement, standard normal distribution function before part (A).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.normalCDF evaluates the cumulative distribution function of the real Gaussian with mean zero and variance one at x."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.GaussianPaths.region",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.GaussianPaths.region collects continuous real curves obtained by integrating one feasible function against the alternative density at every strength."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shreve, Stochastic Calculus for Finance II, Continuous-Time Models, Springer, chapter 5 (exponential changes of measure). This work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.GaussianPaths.altDensity exponentiates τ times the weighted endpoint sums minus τ²/2. The weights are ρ and √(1 − ρ²), with the latter zero for a negative radicand. There is no bound on ρ here."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.GaussianPaths.endSum",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.GaussianPaths.endSum forms the L² series of the driving coordinates at the channel clocks evaluated at one, for a specified score. An unsummable series would give the zero class."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.clock",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.clock takes the nonnegative part of the oriented integral of the clock density from zero to x. The index is any natural number and x is real."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.clockDensity",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.clockDensity uses 2x at either endpoint of the density parameter. Otherwise it multiplies the absolute Poisson difference probability at λ max(x,0) by 2j²/λ."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.skellamProb",
+      "discipline": "econ-finance",
+      "canonical_reference": "Skellam, “The frequency distribution of the difference between two Poisson variates belonging to different populations,” Journal of the Royal Statistical Society 109 (1946), p. 296 (signed difference). This work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.skellamProb takes the product of two Poisson measures of mean y/2 and returns the real probability that the absolute integer difference is j, including j = 0."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.Channel",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.Channel selects natural indices starting at one and requires index one when λ is zero or infinity."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.GaussianPaths.IsFeasible",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.GaussianPaths.IsFeasible requires measurability for the observed path sigma-algebra, values in [0,1] everywhere and the size inequality for every pair of simple fields with the bound imposed on the price field."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.nullDensity",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shreve, Stochastic Calculus for Finance II, Continuous-Time Models, Springer, chapter 5 (exponential changes of measure). This work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.nullDensity exponentiates the sum of the price and orthogonal field integrals minus half their combined energy. It imposes no drift cap itself."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.SimpleField.energy",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shreve, Stochastic Calculus for Finance II, Continuous-Time Models, Springer, chapter 4 (simple integrands and quadratic variation). This work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.SimpleField.energy sums the squared coefficients times real differences of successive channel clock values over the partition and finite support."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.SimpleField",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.SimpleField stores a strictly increasing finite partition from zero to one, a finite support and coefficients for every interval and channel. Each coefficient is a bounded continuous function of finitely many observations through the left endpoint."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.GaussianPaths.IsPastCylinder",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.GaussianPaths.IsPastCylinder requires pointwise representation by a bounded continuous function of finitely many path values at times between zero and t inclusive. An empty list allows constants."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.GaussianPaths.path",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.GaussianPaths.path evaluates the driving motion for the given score and channel at the clock value for the real argument x."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.SimpleField.integral",
+      "discipline": "econ-finance",
+      "canonical_reference": "Shreve, Stochastic Calculus for Finance II, Continuous-Time Models, Springer, chapter 4 (simple integrands and quadratic variation). This work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.SimpleField.integral sums the products of the coefficients with successive signed path increments of the specified score over the partition and finite support."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.SimpleField.IsBounded",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.SimpleField.IsBounded compares the absolute coefficient with the channel drift bound for every interval, supported channel and sample point."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.driftBound",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.driftBound gives ζ at λ = 0, zero at λ = ∞ and ζ/j otherwise. It accepts any ζ and natural j, with real division by zero giving zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.GaussianPaths.pathSigma",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapter 1 (generated sigma-algebras). This work, main statement, Gaussian model.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.GaussianPaths.pathSigma generates a sigma-algebra from all evaluations of both scores on the selected channels at times in [0,1]."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.WordDesign.curves",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.WordDesign.curves specializes the set of record power curves to the design sizes and magnitude law at the supplied α and ζ."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.WordDesign",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.WordDesign requires m ≥ 1, n ≥ 2, a nonempty Borel subset of the positive reals and a probability on that set with integrable square. It allows unbounded sets and uncharged magnitudes."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.recordCurves",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.recordCurves collects continuous functions represented at every strength by the power of a single level test for the given measure and sizes."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.power",
+      "discipline": "econ-finance",
+      "canonical_reference": "Lehmann and J. P. Romano, Testing Statistical Hypotheses, Springer, chapter 3 (test functions, level and power). This work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.power integrates the supplied function against the alternative record measure at τ. It imposes no test or integrability hypothesis and a nonintegrable function gives zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.alternativeLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapter 1 (distribution of a random variable). This work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.alternativeLaw pushes the ingredient measure forward by the record construction using the noise mean for m, n and τ. The magnitude measure is a parameter."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.noiseMean",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.noiseMean takes the square root of min(τ,√h)/√h with h given by the pair clock. The sizes are unrestricted naturals and a zero divisor gives zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.pairClock",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.pairClock computes n(n − 1)/(2·2^m) in the reals for natural m and n, casting n before subtraction."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.ingredientLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapters 1–2 (product measures and independence). This work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.ingredientLaw takes a product of coordinate measures for fair initial and hidden signs, noise signs with parameter θ and magnitudes with measure ν. It imposes no range on θ or normalization on ν."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.signLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "Casella and Berger, Statistical Inference, Duxbury, chapter 3 (Bernoulli family, recoded to signs). This work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.signLaw assigns to +1 and −1 the respective nonnegative parts of (1 + θ)/2 and (1 − θ)/2. Arbitrary real θ is accepted, so the total mass can exceed one."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.Ingredients",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.Ingredients is a product type for initial signs, a hidden sign for each possible word, a noise sign sequence and a sequence of elements of the given set."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.buildRecord",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.buildRecord keeps the initial signs and pairs each hidden sign times its noise sign with the corresponding magnitude, looking up the hidden sign at the recursively generated word."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.signWord",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.signWord starts with the initial word and shifts in the product of its hidden sign and the next noise sign, retaining the word once the noise indices run out."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.shiftWord",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.shiftWord takes each entry from its successor if present and puts the supplied sign in the last position when one exists. The empty word stays empty."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.Record",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.Record pairs a length-m vector of integer units with n pairs of an integer unit and an element of R. The type imposes no positivity on R."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.IsLevelTest",
+      "discipline": "econ-finance",
+      "canonical_reference": "Lehmann and J. P. Romano, Testing Statistical Hypotheses, Springer, chapter 3 (test functions, level and power). This work, main statement, Null laws.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.IsLevelTest requires a test and an expectation at most α under every record law satisfying the null condition at ζ."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.IsNullLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Null laws.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.IsNullLaw requires a record probability with integrable squared price changes and, at every time, an almost sure bound on absolute conditional mean by the cap times the square root of the conditional second moment. It leaves ζ unrestricted."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.driftCap",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Null laws.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.driftCap divides the supplied real ζ by the square root of the pair clock. It allows all natural sizes and returns zero if the clock is zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.pastSigma",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapter 1 (generated sigma-algebras). This work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.pastSigma pulls the measurable structure on the observed history back to the record by the history map at t."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.history",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.history returns the initial signs and the pairs whose indices are strictly less than t."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.priceChange",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.priceChange multiplies the real sign value by the real coordinate of the accompanying element of R, without a sign condition on that element."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.signValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.signValue casts the sign of the pair at index t from integer units through the integers into the reals."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.IsTest",
+      "discipline": "econ-finance",
+      "canonical_reference": "Lehmann and J. P. Romano, Testing Statistical Hypotheses, Springer, chapter 3 (test functions, level and power). This work, main statement, Null laws.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.IsTest requires record measurability and the pointwise inequalities 0 ≤ φ ≤ 1."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.curveHausdorff",
+      "discipline": "econ-finance",
+      "canonical_reference": "Burago, Burago and Ivanov, A Course in Metric Geometry, American Mathematical Society, §7.3 (Hausdorff distance). This work, main statement, Curve metric.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.curveHausdorff takes the extended infimum of finite nonnegative radii allowing approximation in both directions for the supplied sets. It returns infinity if none work and takes no closures internally."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.curveDist",
+      "discipline": "econ-finance",
+      "canonical_reference": "Munkres, Topology, Prentice Hall, §46 (compact convergence). This work, main statement, Curve metric.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.curveDist sums the suprema of absolute differences over [0,l+1] with weights 2^(-(l+1)) for l starting at zero. The inputs are continuous real functions and a divergent series gives zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.HasNegligibleTails",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapter 4 (uniform integrability). This work, main statement, part (C), tail hypothesis.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.HasNegligibleTails requires the limit as the real threshold tends to infinity of the sequence limsup of normalized tail moments to equal zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.tailMoment",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapter 4 (uniform integrability). This work, main statement, part (C), tail hypothesis.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.tailMoment integrates the nonnegative part of r²/v on the strict tail r² > Kv using an extended nonnegative integral. No moment condition is assumed and real division by zero gives zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.secondMoment",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapter 1 (expectations and moments). This work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.secondMoment takes the real integral of the squared coordinate under the supplied measure. It imposes no finiteness condition and returns zero for a nonintegrable square."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.rho",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.rho divides the integral of the coordinate by the square root of its second moment. The measure is unrestricted, with zero for a nonintegrable real integral or a zero divisor."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.WordDesign.radiusRatio",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, parts (B) and (C), sequence hypotheses.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.WordDesign.radiusRatio divides the supremum over the design’s allowed magnitudes by the extended nonnegative conversion of √(v min(n,h)), using the design law for v."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.WordDesign.h",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.WordDesign.h applies the pair clock to the word length and number of price changes stored in the design."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.supRadius",
+      "discipline": "econ-finance",
+      "canonical_reference": "Rudin, Principles of Mathematical Analysis, McGraw-Hill, chapter 1 (suprema and the extended real number system). This work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.supRadius takes the extended nonnegative supremum of the nonnegative parts of all members of R. The empty set gives zero and an unbounded-above set gives infinity."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.IsRegime",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, parts (B) and (C), sequence hypotheses.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.IsRegime requires divergence of the word lengths, record lengths and pair clocks together with convergence of n/2^m to λ in the extended nonnegative reals."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.WordDesign.beta",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.WordDesign.beta evaluates best power at the design sizes and magnitude law with the given level, drift parameter and strength."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.bestPower",
+      "discipline": "econ-finance",
+      "canonical_reference": "Lehmann and J. P. Romano, Testing Statistical Hypotheses, Springer, chapter 3 (test functions, level and power). This work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.bestPower takes the real supremum of powers at the specified strength over level tests. It imposes no attainment requirement and returns zero for an empty or unbounded-above set."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.crashFraction",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, part (A), finite bound.",
+      "restrictions": [],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.crashFraction forms b/(r+b) with b equal to the ratio ρ times the square root of the second moment times the absolute conditional sign mean. It takes any real r and returns zero for a zero denominator."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.signDrift",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapter 4 (conditional expectation). This work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.signDrift takes the conditional expectation of the sign at t given the observed past under the alternative measure at τ."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.IsMartingaleLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "Durrett, Probability: Theory and Examples, Cambridge University Press, chapter 4 (martingales). This work, main statement, Null laws.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.IsMartingaleLaw requires a probability with integrable squared price changes and conditional mean price change zero almost surely at every time given the observed past."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.wordScore",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Alternative.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.wordScore sums the real signs at precisely the earlier indices whose entire preceding word matches the word at t."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.recordWord",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.recordWord reads the m consecutive signs beginning at position t in the concatenated sign sequence, where the first pair has index zero."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.lineSign",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work, main statement, Record.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.lineSign reads the initial signs first, then the recorded signs at offset p − m when p ≥ m, then returns +1 beyond the record."
+    },
+    {
+      "decl": "ConditionalDriftTestPower.curveSpace",
+      "discipline": "econ-finance",
+      "canonical_reference": "Munkres, Topology, Prentice Hall, §46 (compact convergence). This work, main statement, Curve metric.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ConditionalDriftTestPower.curveSpace selects continuous real functions on the nonnegative reals whose values belong to [0,1] at every argument."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "shipped_source_files": 106
+}

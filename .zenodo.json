@@ -1,0 +1,193 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Power of conditional drift tests",
+  "description": "Observe m≥1 initial signs and n≥2 changes X_t=S_tR_t, S_t=±1, with magnitudes R_t in a Borel set in (0,∞). The null consists of all laws with E X_t²<∞ and |E(X_t|past)| ≤ (ζ/√h)√E(X_t²|past) almost surely for all t, h=n(n-1)/2^(m+1). Under the alternative, fair initial signs, a fair hidden sign for each m-word, noises of mean √(min(τ,√h)/√h) and magnitudes of law ν_N are independent. S_t is the current word’s hidden sign times noise. Let M_N be the supremum of the set, v_N=E R², ρ_N=E R/√v_N, 0<α<1, ζ>0. Let m,n,h → ∞ and n/2^m → λ∈[0,∞]. If M_N/√(v_N min(n,h)) → ∞, the best power of level-α tests tends to α, uniformly for bounded τ. If this ratio tends to 0, ρ_N → ρ∈(0,1) and R²/v_N has negligible tails, the closed set of power curves converges in Hausdorff distance to that of a Gaussian path model. A finite positive limit of the ratio is not treated, and no rate is given. Lean proves 5 of 5 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "hypothesis testing",
+    "market efficiency",
+    "martingale hypothesis",
+    "limits of experiments",
+    "Brownian motion",
+    "math.ST",
+    "math.PR",
+    "q-fin.ST",
+    "MSC 2020: 62G10",
+    "MSC 2020: 62M02",
+    "MSC 2020: 60J65"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25830109",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/power-of-conditional-drift-tests",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2606.06769",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1214/aoms/1177728077",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1612.02024",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1111/j.1467-9469.2004.00407.x",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0304-3932(80)90031-8",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2010.09686",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2302.03117",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2101.09855",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1605.05094",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1412.1711",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2412.21125",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://cowles.yale.edu/sites/default/files/2022-08/d1912.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2208.11976",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2312.16637",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.36754",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1902.00080",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1706.10003",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2501.13187",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1505.01247",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1610.03724",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.41283",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2612.00728",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2301.12480",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2412.02640",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.03384",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2611.36050",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://www.tse-fr.eu/sites/default/files/medias/doc/conf/jjl/papers/7coudin.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2511.20118",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2202.01632",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.2307/3318603",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

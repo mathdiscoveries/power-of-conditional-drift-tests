@@ -1,0 +1,1265 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.Channel",
+      "type": "ENNReal → Type",
+      "value": "fun (lam : ENNReal) => { j : ℕ // 1 ≤ j ∧ (lam = 0 ∨ lam = ⊤ → j = 1) }"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "Ω",
+              "type": "Type u"
+            },
+            {
+              "binder": "explicit",
+              "name": "mΩ",
+              "type": "MeasurableSpace Ω"
+            },
+            {
+              "binder": "explicit",
+              "name": "P",
+              "type": "MeasureTheory.Measure Ω"
+            },
+            {
+              "binder": "explicit",
+              "name": "prob",
+              "type": "MeasureTheory.IsProbabilityMeasure P"
+            },
+            {
+              "binder": "explicit",
+              "name": "W",
+              "type": "ConditionalDriftTestPower.Score × ℕ → NNReal → Ω → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "measurable",
+              "type": "∀ (z : ConditionalDriftTestPower.Score × ℕ) (t : NNReal), Measurable (W z t)"
+            },
+            {
+              "binder": "explicit",
+              "name": "brownian",
+              "type": "∀ (z : ConditionalDriftTestPower.Score × ℕ), ProbabilityTheory.IsBrownianReal (W z) P"
+            },
+            {
+              "binder": "explicit",
+              "name": "indep",
+              "type": "ProbabilityTheory.iIndepFun (fun (z : ConditionalDriftTestPower.Score × ℕ) (ω : Ω) (t : NNReal) => W z t ω) P"
+            }
+          ],
+          "name": "ConditionalDriftTestPower.GaussianPaths.mk",
+          "type": "(Ω : Type u) →\n  (mΩ : MeasurableSpace Ω) →\n    (P : MeasureTheory.Measure Ω) →\n      MeasureTheory.IsProbabilityMeasure P →\n        (W : ConditionalDriftTestPower.Score × ℕ → NNReal → Ω → ℝ) →\n          (∀ (z : ConditionalDriftTestPower.Score × ℕ) (t : NNReal), Measurable (W z t)) →\n            (∀ (z : ConditionalDriftTestPower.Score × ℕ), ProbabilityTheory.IsBrownianReal (W z) P) →\n              ProbabilityTheory.iIndepFun\n                  (fun (z : ConditionalDriftTestPower.Score × ℕ) (ω : Ω) (t : NNReal) => W z t ω) P →\n                ConditionalDriftTestPower.GaussianPaths"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "Ω",
+          "projection": "ConditionalDriftTestPower.GaussianPaths.Ω",
+          "type": "Type u"
+        },
+        {
+          "binder": "explicit",
+          "name": "mΩ",
+          "projection": "ConditionalDriftTestPower.GaussianPaths.mΩ",
+          "type": "MeasurableSpace Ω"
+        },
+        {
+          "binder": "explicit",
+          "name": "P",
+          "projection": "ConditionalDriftTestPower.GaussianPaths.P",
+          "type": "MeasureTheory.Measure Ω"
+        },
+        {
+          "binder": "explicit",
+          "name": "prob",
+          "projection": "ConditionalDriftTestPower.GaussianPaths.prob",
+          "type": "MeasureTheory.IsProbabilityMeasure P"
+        },
+        {
+          "binder": "explicit",
+          "name": "W",
+          "projection": "ConditionalDriftTestPower.GaussianPaths.W",
+          "type": "ConditionalDriftTestPower.Score × ℕ → NNReal → Ω → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "measurable",
+          "projection": "ConditionalDriftTestPower.GaussianPaths.measurable",
+          "type": "∀ (z : ConditionalDriftTestPower.Score × ℕ) (t : NNReal), Measurable (W z t)"
+        },
+        {
+          "binder": "explicit",
+          "name": "brownian",
+          "projection": "ConditionalDriftTestPower.GaussianPaths.brownian",
+          "type": "∀ (z : ConditionalDriftTestPower.Score × ℕ), ProbabilityTheory.IsBrownianReal (W z) P"
+        },
+        {
+          "binder": "explicit",
+          "name": "indep",
+          "projection": "ConditionalDriftTestPower.GaussianPaths.indep",
+          "type": "ProbabilityTheory.iIndepFun (fun (z : ConditionalDriftTestPower.Score × ℕ) (ω : Ω) (t : NNReal) => W z t ω) P"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConditionalDriftTestPower.GaussianPaths",
+      "type": "Type (u + 1)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.GaussianPaths.IsFeasible",
+      "type": "(S : ConditionalDriftTestPower.GaussianPaths) → ℝ → ℝ → ENNReal → (S.Ω → ℝ) → Prop",
+      "value": "fun (S : ConditionalDriftTestPower.GaussianPaths) (α ζ : ℝ) (lam : ENNReal) (f : S.Ω → ℝ) =>\n  Measurable f ∧\n    (∀ (ω : S.Ω), 0 ≤ f ω ∧ f ω ≤ 1) ∧\n      ∀ (u w : ConditionalDriftTestPower.SimpleField S lam),\n        u.IsBounded ζ → ∫ (ω : S.Ω), f ω * ConditionalDriftTestPower.nullDensity u w ω ∂S.P ≤ α"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.GaussianPaths.IsPastCylinder",
+      "type": "(S : ConditionalDriftTestPower.GaussianPaths) → ENNReal → ℝ → (S.Ω → ℝ) → Prop",
+      "value": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (t : ℝ) (g : S.Ω → ℝ) =>\n  ∃ (N : ℕ) (a : Fin N → ConditionalDriftTestPower.Score) (j : Fin N → ConditionalDriftTestPower.Channel lam) (s :\n    Fin N → ℝ) (F : BoundedContinuousFunction (Fin N → ℝ) ℝ),\n    (∀ (i : Fin N), 0 ≤ s i ∧ s i ≤ t) ∧ ∀ (ω : S.Ω), g ω = F fun (i : Fin N) => S.path lam (a i) (j i) (s i) ω",
+      "value_typed": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (t : ℝ) (g : S.Ω → ℝ) =>\n  ∃ (N : ℕ) (a : Fin N → ConditionalDriftTestPower.Score) (j : Fin N → ConditionalDriftTestPower.Channel lam) (s :\n    Fin N → ℝ) (F : BoundedContinuousFunction (Fin N → ℝ) ℝ),\n    (∀ (i : Fin N), 0 ≤ s i ∧ s i ≤ t) ∧\n      ∀ (ω : S.Ω), g ω = (F : (Fin N → ℝ) → ℝ) fun (i : Fin N) => S.path lam (a i) (j i) (s i) ω"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+      "type": "(S : ConditionalDriftTestPower.GaussianPaths) → ENNReal → ℝ → NNReal → S.Ω → ℝ",
+      "value": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (ρ : ℝ) (τ : NNReal) (ω : S.Ω) =>\n  Real.exp\n    (↑τ *\n        (ρ * ↑↑(S.endSum lam ConditionalDriftTestPower.Score.price) ω +\n          √(1 - ρ ^ 2) * ↑↑(S.endSum lam ConditionalDriftTestPower.Score.orth) ω) -\n      ↑τ ^ 2 / 2)",
+      "value_typed": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (ρ : ℝ) (τ : NNReal) (ω : S.Ω) =>\n  Real.exp\n    ((↑τ : ℝ) *\n        (ρ * (↑(↑(S.endSum lam ConditionalDriftTestPower.Score.price) : S.Ω →ₘ[S.P] ℝ) : S.Ω → ℝ) ω +\n          √(1 - ρ ^ 2) * (↑(↑(S.endSum lam ConditionalDriftTestPower.Score.orth) : S.Ω →ₘ[S.P] ℝ) : S.Ω → ℝ) ω) -\n      (↑τ : ℝ) ^ 2 / 2)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConditionalDriftTestPower.GaussianPaths.endSum.eq_1",
+          "statement": "∀ (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (a : ConditionalDriftTestPower.Score), S.endSum lam a = ∑' (j : ConditionalDriftTestPower.Channel lam), MeasureTheory.MemLp.toLp (S.W (a, (↑j : ℕ)) (ConditionalDriftTestPower.clock lam (↑j : ℕ) 1)) ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.GaussianPaths.endSum",
+      "type": "(S : ConditionalDriftTestPower.GaussianPaths) → ENNReal → ConditionalDriftTestPower.Score → ↥(MeasureTheory.Lp ℝ 2 S.P)",
+      "value": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (a : ConditionalDriftTestPower.Score) =>\n  ∑' (j : ConditionalDriftTestPower.Channel lam),\n    MeasureTheory.MemLp.toLp (S.W (a, ↑j) (ConditionalDriftTestPower.clock lam (↑j) 1)) ⋯",
+      "value_typed": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (a : ConditionalDriftTestPower.Score) =>\n  ∑' (j : ConditionalDriftTestPower.Channel lam),\n    MeasureTheory.MemLp.toLp (S.W (a, (↑j : ℕ)) (ConditionalDriftTestPower.clock lam (↑j : ℕ) 1)) ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.GaussianPaths.path",
+      "type": "(S : ConditionalDriftTestPower.GaussianPaths) →\n  (lam : ENNReal) → ConditionalDriftTestPower.Score → ConditionalDriftTestPower.Channel lam → ℝ → S.Ω → ℝ",
+      "value": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (a : ConditionalDriftTestPower.Score)\n    (j : ConditionalDriftTestPower.Channel lam) (x : ℝ) (ω : S.Ω) =>\n  S.W (a, ↑j) (ConditionalDriftTestPower.clock lam (↑j) x) ω",
+      "value_typed": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) (a : ConditionalDriftTestPower.Score)\n    (j : ConditionalDriftTestPower.Channel lam) (x : ℝ) (ω : S.Ω) =>\n  S.W (a, (↑j : ℕ)) (ConditionalDriftTestPower.clock lam (↑j : ℕ) x) ω"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.GaussianPaths.pathSigma",
+      "type": "(S : ConditionalDriftTestPower.GaussianPaths) → ENNReal → MeasurableSpace S.Ω",
+      "value": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) =>\n  ⨆ (a : ConditionalDriftTestPower.Score),\n    ⨆ (j : ConditionalDriftTestPower.Channel lam),\n      ⨆ (x : ↑(Set.Icc 0 1)), MeasurableSpace.comap (S.path lam a j ↑x) inferInstance",
+      "value_typed": "fun (S : ConditionalDriftTestPower.GaussianPaths) (lam : ENNReal) =>\n  ⨆ (a : ConditionalDriftTestPower.Score),\n    ⨆ (j : ConditionalDriftTestPower.Channel lam),\n      ⨆ (x : (↑(Set.Icc 0 1) : Type)), MeasurableSpace.comap (S.path lam a j (↑x : ℝ)) inferInstance"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.GaussianPaths.region",
+      "type": "ConditionalDriftTestPower.GaussianPaths → ℝ → ℝ → ENNReal → ℝ → Set C(NNReal, ℝ)",
+      "value": "fun (S : ConditionalDriftTestPower.GaussianPaths) (α ζ : ℝ) (lam : ENNReal) (ρ : ℝ) =>\n  {p : C(NNReal, ℝ) |\n    ∃ (f : S.Ω → ℝ), S.IsFeasible α ζ lam f ∧ ∀ (τ : NNReal), p τ = ∫ (ω : S.Ω), f ω * S.altDensity lam ρ τ ω ∂S.P}",
+      "value_typed": "fun (S : ConditionalDriftTestPower.GaussianPaths) (α ζ : ℝ) (lam : ENNReal) (ρ : ℝ) =>\n  {p : C(NNReal, ℝ) |\n    ∃ (f : S.Ω → ℝ),\n      S.IsFeasible α ζ lam f ∧ ∀ (τ : NNReal), (p : NNReal → ℝ) τ = ∫ (ω : S.Ω), f ω * S.altDensity lam ρ τ ω ∂S.P}"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.HasNegligibleTails",
+      "type": "(ℕ → ConditionalDriftTestPower.WordDesign) → Prop",
+      "value": "fun (d : ℕ → ConditionalDriftTestPower.WordDesign) =>\n  Filter.Tendsto\n    (fun (K : ℝ) => Filter.limsup (fun (N : ℕ) => ConditionalDriftTestPower.tailMoment (d N).law K) Filter.atTop)\n    Filter.atTop (nhds 0)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.Ingredients",
+      "type": "Set ℝ → ℕ → ℕ → Type",
+      "value": "fun (R : Set ℝ) (m n : ℕ) => (Fin m → ℤˣ) × ((Fin m → ℤˣ) → ℤˣ) × (Fin n → ℤˣ) × (Fin n → ↑R)",
+      "value_typed": "fun (R : Set ℝ) (m n : ℕ) => (Fin m → ℤˣ) × ((Fin m → ℤˣ) → ℤˣ) × (Fin n → ℤˣ) × (Fin n → (↑R : Type))"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.IsLevelTest",
+      "type": "{R : Set ℝ} → {m n : ℕ} → ℝ → ℝ → (ConditionalDriftTestPower.Record R m n → ℝ) → Prop",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (α ζ : ℝ) (φ : ConditionalDriftTestPower.Record R m n → ℝ) =>\n  ConditionalDriftTestPower.IsTest φ ∧\n    ∀ (Q : MeasureTheory.Measure (ConditionalDriftTestPower.Record R m n)),\n      ConditionalDriftTestPower.IsNullLaw ζ Q → ∫ (ω : ConditionalDriftTestPower.Record R m n), φ ω ∂Q ≤ α"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.IsMartingaleLaw",
+      "type": "{R : Set ℝ} → {m n : ℕ} → MeasureTheory.Measure (ConditionalDriftTestPower.Record R m n) → Prop",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (Q : MeasureTheory.Measure (ConditionalDriftTestPower.Record R m n)) =>\n  MeasureTheory.IsProbabilityMeasure Q ∧\n    ∀ (t : Fin n),\n      MeasureTheory.Integrable\n          (fun (ω : ConditionalDriftTestPower.Record R m n) => ConditionalDriftTestPower.priceChange t ω ^ 2) Q ∧\n        Q[ConditionalDriftTestPower.priceChange t | ConditionalDriftTestPower.pastSigma t] =ᵐ[Q] 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConditionalDriftTestPower.IsNullLaw.eq_1",
+          "statement": "∀ {R : Set ℝ} {m n : ℕ} (ζ : ℝ) (Q : MeasureTheory.Measure (ConditionalDriftTestPower.Record R m n)), ConditionalDriftTestPower.IsNullLaw ζ Q = (MeasureTheory.IsProbabilityMeasure Q ∧ ∀ (t : Fin n), MeasureTheory.Integrable (fun (ω : ConditionalDriftTestPower.Record R m n) => ConditionalDriftTestPower.priceChange t ω ^ 2) Q ∧ ∀ᵐ (ω : ConditionalDriftTestPower.Record R m n) ∂Q, |Q[ConditionalDriftTestPower.priceChange t | ConditionalDriftTestPower.pastSigma t] ω| ≤ ConditionalDriftTestPower.driftCap ζ m n * √(Q[fun (ω' : ConditionalDriftTestPower.Record R m n) => ConditionalDriftTestPower.priceChange t ω' ^ 2 | ConditionalDriftTestPower.pastSigma t] ω))"
+        }
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.IsNullLaw",
+      "type": "{R : Set ℝ} → {m n : ℕ} → ℝ → MeasureTheory.Measure (ConditionalDriftTestPower.Record R m n) → Prop",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (ζ : ℝ) (Q : MeasureTheory.Measure (ConditionalDriftTestPower.Record R m n)) =>\n  MeasureTheory.IsProbabilityMeasure Q ∧\n    ∀ (t : Fin n),\n      MeasureTheory.Integrable\n          (fun (ω : ConditionalDriftTestPower.Record R m n) => ConditionalDriftTestPower.priceChange t ω ^ 2) Q ∧\n        ∀ᵐ (ω : ConditionalDriftTestPower.Record R m n) ∂Q,\n          |Q[ConditionalDriftTestPower.priceChange t | ConditionalDriftTestPower.pastSigma t] ω| ≤\n            ConditionalDriftTestPower.driftCap ζ m n *\n              √(Q[fun (ω' : ConditionalDriftTestPower.Record R m n) => ConditionalDriftTestPower.priceChange t ω' ^ 2 |\n                    ConditionalDriftTestPower.pastSigma t]\n                  ω)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "words",
+              "type": "Filter.Tendsto (fun (N : ℕ) => (d N).m) Filter.atTop Filter.atTop"
+            },
+            {
+              "binder": "explicit",
+              "name": "length",
+              "type": "Filter.Tendsto (fun (N : ℕ) => (d N).n) Filter.atTop Filter.atTop"
+            },
+            {
+              "binder": "explicit",
+              "name": "clock",
+              "type": "Filter.Tendsto (fun (N : ℕ) => (d N).h) Filter.atTop Filter.atTop"
+            },
+            {
+              "binder": "explicit",
+              "name": "density",
+              "type": "Filter.Tendsto (fun (N : ℕ) => ↑(d N).n / 2 ^ (d N).m) Filter.atTop (nhds lam)",
+              "type_typed": "Filter.Tendsto (fun (N : ℕ) => (↑(d N).n : ENNReal) / 2 ^ (d N).m) Filter.atTop (nhds lam)"
+            }
+          ],
+          "name": "ConditionalDriftTestPower.IsRegime.mk",
+          "type": "∀ {d : ℕ → ConditionalDriftTestPower.WordDesign} {lam : ENNReal},\n  Filter.Tendsto (fun (N : ℕ) => (d N).m) Filter.atTop Filter.atTop →\n    Filter.Tendsto (fun (N : ℕ) => (d N).n) Filter.atTop Filter.atTop →\n      Filter.Tendsto (fun (N : ℕ) => (d N).h) Filter.atTop Filter.atTop →\n        Filter.Tendsto (fun (N : ℕ) => ↑(d N).n / 2 ^ (d N).m) Filter.atTop (nhds lam) →\n          ConditionalDriftTestPower.IsRegime d lam"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "words",
+          "projection": "ConditionalDriftTestPower.IsRegime.words",
+          "type": "Filter.Tendsto (fun (N : ℕ) => (d N).m) Filter.atTop Filter.atTop"
+        },
+        {
+          "binder": "explicit",
+          "name": "length",
+          "projection": "ConditionalDriftTestPower.IsRegime.length",
+          "type": "Filter.Tendsto (fun (N : ℕ) => (d N).n) Filter.atTop Filter.atTop"
+        },
+        {
+          "binder": "explicit",
+          "name": "clock",
+          "projection": "ConditionalDriftTestPower.IsRegime.clock",
+          "type": "Filter.Tendsto (fun (N : ℕ) => (d N).h) Filter.atTop Filter.atTop"
+        },
+        {
+          "binder": "explicit",
+          "name": "density",
+          "projection": "ConditionalDriftTestPower.IsRegime.density",
+          "type": "Filter.Tendsto (fun (N : ℕ) => ↑(d N).n / 2 ^ (d N).m) Filter.atTop (nhds lam)",
+          "type_typed": "Filter.Tendsto (fun (N : ℕ) => (↑(d N).n : ENNReal) / 2 ^ (d N).m) Filter.atTop (nhds lam)"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConditionalDriftTestPower.IsRegime",
+      "type": "(ℕ → ConditionalDriftTestPower.WordDesign) → ENNReal → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.IsTest",
+      "type": "{R : Set ℝ} → {m n : ℕ} → (ConditionalDriftTestPower.Record R m n → ℝ) → Prop",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (φ : ConditionalDriftTestPower.Record R m n → ℝ) =>\n  Measurable φ ∧ ∀ (ω : ConditionalDriftTestPower.Record R m n), 0 ≤ φ ω ∧ φ ω ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.Record",
+      "type": "Set ℝ → ℕ → ℕ → Type",
+      "value": "fun (R : Set ℝ) (m n : ℕ) => (Fin m → ℤˣ) × (Fin n → ℤˣ × ↑R)",
+      "value_typed": "fun (R : Set ℝ) (m n : ℕ) => (Fin m → ℤˣ) × (Fin n → ℤˣ × (↑R : Type))"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "ConditionalDriftTestPower.Score.price",
+          "type": "ConditionalDriftTestPower.Score"
+        },
+        {
+          "arguments": [],
+          "name": "ConditionalDriftTestPower.Score.orth",
+          "type": "ConditionalDriftTestPower.Score"
+        }
+      ],
+      "kind": "inductive",
+      "name": "ConditionalDriftTestPower.Score",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "size",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "time",
+              "type": "Fin (size + 1) → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "time_zero",
+              "type": "time 0 = 0"
+            },
+            {
+              "binder": "explicit",
+              "name": "time_last",
+              "type": "time (Fin.last size) = 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "time_strictMono",
+              "type": "StrictMono time"
+            },
+            {
+              "binder": "explicit",
+              "name": "supp",
+              "type": "Finset (ConditionalDriftTestPower.Channel lam)"
+            },
+            {
+              "binder": "explicit",
+              "name": "coeff",
+              "type": "Fin size → ConditionalDriftTestPower.Channel lam → S.Ω → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "coeff_past",
+              "type": "∀ (i : Fin size) (j : ConditionalDriftTestPower.Channel lam), S.IsPastCylinder lam (time i.castSucc) (coeff i j)"
+            }
+          ],
+          "name": "ConditionalDriftTestPower.SimpleField.mk",
+          "type": "{S : ConditionalDriftTestPower.GaussianPaths} →\n  {lam : ENNReal} →\n    (size : ℕ) →\n      (time : Fin (size + 1) → ℝ) →\n        time 0 = 0 →\n          time (Fin.last size) = 1 →\n            StrictMono time →\n              Finset (ConditionalDriftTestPower.Channel lam) →\n                (coeff : Fin size → ConditionalDriftTestPower.Channel lam → S.Ω → ℝ) →\n                  (∀ (i : Fin size) (j : ConditionalDriftTestPower.Channel lam),\n                      S.IsPastCylinder lam (time i.castSucc) (coeff i j)) →\n                    ConditionalDriftTestPower.SimpleField S lam"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "size",
+          "projection": "ConditionalDriftTestPower.SimpleField.size",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "time",
+          "projection": "ConditionalDriftTestPower.SimpleField.time",
+          "type": "Fin (size + 1) → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "time_zero",
+          "projection": "ConditionalDriftTestPower.SimpleField.time_zero",
+          "type": "time 0 = 0"
+        },
+        {
+          "binder": "explicit",
+          "name": "time_last",
+          "projection": "ConditionalDriftTestPower.SimpleField.time_last",
+          "type": "time (Fin.last size) = 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "time_strictMono",
+          "projection": "ConditionalDriftTestPower.SimpleField.time_strictMono",
+          "type": "StrictMono time"
+        },
+        {
+          "binder": "explicit",
+          "name": "supp",
+          "projection": "ConditionalDriftTestPower.SimpleField.supp",
+          "type": "Finset (ConditionalDriftTestPower.Channel lam)"
+        },
+        {
+          "binder": "explicit",
+          "name": "coeff",
+          "projection": "ConditionalDriftTestPower.SimpleField.coeff",
+          "type": "Fin size → ConditionalDriftTestPower.Channel lam → S.Ω → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "coeff_past",
+          "projection": "ConditionalDriftTestPower.SimpleField.coeff_past",
+          "type": "∀ (i : Fin size) (j : ConditionalDriftTestPower.Channel lam), S.IsPastCylinder lam (time i.castSucc) (coeff i j)"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConditionalDriftTestPower.SimpleField",
+      "type": "ConditionalDriftTestPower.GaussianPaths → ENNReal → Type u"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.SimpleField.IsBounded",
+      "type": "{S : ConditionalDriftTestPower.GaussianPaths} → {lam : ENNReal} → ConditionalDriftTestPower.SimpleField S lam → ℝ → Prop",
+      "value": "fun {S : ConditionalDriftTestPower.GaussianPaths} {lam : ENNReal} (u : ConditionalDriftTestPower.SimpleField S lam)\n    (ζ : ℝ) =>\n  ∀ (i : Fin u.size), ∀ j ∈ u.supp, ∀ (ω : S.Ω), |u.coeff i j ω| ≤ ConditionalDriftTestPower.driftBound ζ lam ↑j",
+      "value_typed": "fun {S : ConditionalDriftTestPower.GaussianPaths} {lam : ENNReal} (u : ConditionalDriftTestPower.SimpleField S lam)\n    (ζ : ℝ) =>\n  ∀ (i : Fin u.size), ∀ j ∈ u.supp, ∀ (ω : S.Ω), |u.coeff i j ω| ≤ ConditionalDriftTestPower.driftBound ζ lam (↑j : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.SimpleField.energy",
+      "type": "{S : ConditionalDriftTestPower.GaussianPaths} → {lam : ENNReal} → ConditionalDriftTestPower.SimpleField S lam → S.Ω → ℝ",
+      "value": "fun {S : ConditionalDriftTestPower.GaussianPaths} {lam : ENNReal} (u : ConditionalDriftTestPower.SimpleField S lam)\n    (ω : S.Ω) =>\n  ∑ i : Fin u.size,\n    ∑ j ∈ u.supp,\n      u.coeff i j ω ^ 2 *\n        (↑(ConditionalDriftTestPower.clock lam (↑j) (u.time i.succ)) -\n          ↑(ConditionalDriftTestPower.clock lam (↑j) (u.time i.castSucc)))",
+      "value_typed": "fun {S : ConditionalDriftTestPower.GaussianPaths} {lam : ENNReal} (u : ConditionalDriftTestPower.SimpleField S lam)\n    (ω : S.Ω) =>\n  ∑ i : Fin u.size,\n    ∑ j ∈ u.supp,\n      u.coeff i j ω ^ 2 *\n        ((↑(ConditionalDriftTestPower.clock lam (↑j : ℕ) (u.time i.succ)) : ℝ) -\n          (↑(ConditionalDriftTestPower.clock lam (↑j : ℕ) (u.time i.castSucc)) : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.SimpleField.integral",
+      "type": "{S : ConditionalDriftTestPower.GaussianPaths} →\n  {lam : ENNReal} → ConditionalDriftTestPower.SimpleField S lam → ConditionalDriftTestPower.Score → S.Ω → ℝ",
+      "value": "fun {S : ConditionalDriftTestPower.GaussianPaths} {lam : ENNReal} (u : ConditionalDriftTestPower.SimpleField S lam)\n    (a : ConditionalDriftTestPower.Score) (ω : S.Ω) =>\n  ∑ i : Fin u.size,\n    ∑ j ∈ u.supp, u.coeff i j ω * (S.path lam a j (u.time i.succ) ω - S.path lam a j (u.time i.castSucc) ω)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "m",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "n",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "one_le_m",
+              "type": "1 ≤ m"
+            },
+            {
+              "binder": "explicit",
+              "name": "two_le_n",
+              "type": "2 ≤ n"
+            },
+            {
+              "binder": "explicit",
+              "name": "radii",
+              "type": "Set ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "measurable_radii",
+              "type": "MeasurableSet radii"
+            },
+            {
+              "binder": "explicit",
+              "name": "radii_nonempty",
+              "type": "radii.Nonempty"
+            },
+            {
+              "binder": "explicit",
+              "name": "radii_pos",
+              "type": "∀ r ∈ radii, 0 < r"
+            },
+            {
+              "binder": "explicit",
+              "name": "law",
+              "type": "MeasureTheory.Measure ↑radii",
+              "type_typed": "MeasureTheory.Measure (↑radii : Type)"
+            },
+            {
+              "binder": "explicit",
+              "name": "prob",
+              "type": "MeasureTheory.IsProbabilityMeasure law"
+            },
+            {
+              "binder": "explicit",
+              "name": "finite_moment",
+              "type": "MeasureTheory.Integrable (fun (r : ↑radii) => ↑r ^ 2) law",
+              "type_typed": "MeasureTheory.Integrable (fun (r : (↑radii : Type)) => (↑r : ℝ) ^ 2) law"
+            }
+          ],
+          "name": "ConditionalDriftTestPower.WordDesign.mk",
+          "type": "(m n : ℕ) →\n  1 ≤ m →\n    2 ≤ n →\n      (radii : Set ℝ) →\n        MeasurableSet radii →\n          radii.Nonempty →\n            (∀ r ∈ radii, 0 < r) →\n              (law : MeasureTheory.Measure ↑radii) →\n                MeasureTheory.IsProbabilityMeasure law →\n                  MeasureTheory.Integrable (fun (r : ↑radii) => ↑r ^ 2) law → ConditionalDriftTestPower.WordDesign"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "m",
+          "projection": "ConditionalDriftTestPower.WordDesign.m",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "n",
+          "projection": "ConditionalDriftTestPower.WordDesign.n",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "one_le_m",
+          "projection": "ConditionalDriftTestPower.WordDesign.one_le_m",
+          "type": "1 ≤ m"
+        },
+        {
+          "binder": "explicit",
+          "name": "two_le_n",
+          "projection": "ConditionalDriftTestPower.WordDesign.two_le_n",
+          "type": "2 ≤ n"
+        },
+        {
+          "binder": "explicit",
+          "name": "radii",
+          "projection": "ConditionalDriftTestPower.WordDesign.radii",
+          "type": "Set ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "measurable_radii",
+          "projection": "ConditionalDriftTestPower.WordDesign.measurable_radii",
+          "type": "MeasurableSet radii"
+        },
+        {
+          "binder": "explicit",
+          "name": "radii_nonempty",
+          "projection": "ConditionalDriftTestPower.WordDesign.radii_nonempty",
+          "type": "radii.Nonempty"
+        },
+        {
+          "binder": "explicit",
+          "name": "radii_pos",
+          "projection": "ConditionalDriftTestPower.WordDesign.radii_pos",
+          "type": "∀ r ∈ radii, 0 < r"
+        },
+        {
+          "binder": "explicit",
+          "name": "law",
+          "projection": "ConditionalDriftTestPower.WordDesign.law",
+          "type": "MeasureTheory.Measure ↑radii",
+          "type_typed": "MeasureTheory.Measure (↑radii : Type)"
+        },
+        {
+          "binder": "explicit",
+          "name": "prob",
+          "projection": "ConditionalDriftTestPower.WordDesign.prob",
+          "type": "MeasureTheory.IsProbabilityMeasure law"
+        },
+        {
+          "binder": "explicit",
+          "name": "finite_moment",
+          "projection": "ConditionalDriftTestPower.WordDesign.finite_moment",
+          "type": "MeasureTheory.Integrable (fun (r : ↑radii) => ↑r ^ 2) law",
+          "type_typed": "MeasureTheory.Integrable (fun (r : (↑radii : Type)) => (↑r : ℝ) ^ 2) law"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConditionalDriftTestPower.WordDesign",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.WordDesign.beta",
+      "type": "ConditionalDriftTestPower.WordDesign → ℝ → ℝ → NNReal → ℝ",
+      "value": "fun (d : ConditionalDriftTestPower.WordDesign) (α ζ : ℝ) (τ : NNReal) =>\n  ConditionalDriftTestPower.bestPower α ζ d.m d.n d.law τ"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.WordDesign.curves",
+      "type": "ConditionalDriftTestPower.WordDesign → ℝ → ℝ → Set C(NNReal, ℝ)",
+      "value": "fun (d : ConditionalDriftTestPower.WordDesign) (α ζ : ℝ) => ConditionalDriftTestPower.recordCurves α ζ d.m d.n d.law"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.WordDesign.h",
+      "type": "ConditionalDriftTestPower.WordDesign → ℝ",
+      "value": "fun (d : ConditionalDriftTestPower.WordDesign) => ConditionalDriftTestPower.pairClock d.m d.n"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.WordDesign.radiusRatio",
+      "type": "ConditionalDriftTestPower.WordDesign → ENNReal",
+      "value": "fun (d : ConditionalDriftTestPower.WordDesign) =>\n  ConditionalDriftTestPower.supRadius d.radii /\n    ENNReal.ofReal √(ConditionalDriftTestPower.secondMoment d.law * min (↑d.n) d.h)",
+      "value_typed": "fun (d : ConditionalDriftTestPower.WordDesign) =>\n  ConditionalDriftTestPower.supRadius d.radii /\n    ENNReal.ofReal √(ConditionalDriftTestPower.secondMoment d.law * min (↑d.n : ℝ) d.h)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.alternativeLaw",
+      "type": "{R : Set ℝ} →\n  (m n : ℕ) → MeasureTheory.Measure ↑R → NNReal → MeasureTheory.Measure (ConditionalDriftTestPower.Record R m n)",
+      "type_typed": "{R : Set ℝ} →\n  (m n : ℕ) →\n    MeasureTheory.Measure (↑R : Type) → NNReal → MeasureTheory.Measure (ConditionalDriftTestPower.Record R m n)",
+      "value": "fun {R : Set ℝ} (m n : ℕ) (ν : MeasureTheory.Measure ↑R) (τ : NNReal) =>\n  MeasureTheory.Measure.map ConditionalDriftTestPower.buildRecord\n    (ConditionalDriftTestPower.ingredientLaw m n (ConditionalDriftTestPower.noiseMean m n τ) ν)",
+      "value_typed": "fun {R : Set ℝ} (m n : ℕ) (ν : MeasureTheory.Measure (↑R : Type)) (τ : NNReal) =>\n  MeasureTheory.Measure.map ConditionalDriftTestPower.buildRecord\n    (ConditionalDriftTestPower.ingredientLaw m n (ConditionalDriftTestPower.noiseMean m n τ) ν)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.bestPower",
+      "type": "{R : Set ℝ} → ℝ → ℝ → ℕ → ℕ → MeasureTheory.Measure ↑R → NNReal → ℝ",
+      "type_typed": "{R : Set ℝ} → ℝ → ℝ → ℕ → ℕ → MeasureTheory.Measure (↑R : Type) → NNReal → ℝ",
+      "value": "fun {R : Set ℝ} (α ζ : ℝ) (m n : ℕ) (ν : MeasureTheory.Measure ↑R) (τ : NNReal) =>\n  sSup\n    {x : ℝ |\n      ∃ (φ : ConditionalDriftTestPower.Record R m n → ℝ),\n        ConditionalDriftTestPower.IsLevelTest α ζ φ ∧ x = ConditionalDriftTestPower.power ν φ τ}",
+      "value_typed": "fun {R : Set ℝ} (α ζ : ℝ) (m n : ℕ) (ν : MeasureTheory.Measure (↑R : Type)) (τ : NNReal) =>\n  sSup\n    {x : ℝ |\n      ∃ (φ : ConditionalDriftTestPower.Record R m n → ℝ),\n        ConditionalDriftTestPower.IsLevelTest α ζ φ ∧ x = ConditionalDriftTestPower.power ν φ τ}"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.buildRecord",
+      "type": "{R : Set ℝ} → {m n : ℕ} → ConditionalDriftTestPower.Ingredients R m n → ConditionalDriftTestPower.Record R m n",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (z : ConditionalDriftTestPower.Ingredients R m n) =>\n  (z.1, fun (t : Fin n) => (z.2.1 (ConditionalDriftTestPower.signWord z.1 z.2.1 z.2.2.1 ↑t) * z.2.2.1 t, z.2.2.2 t))",
+      "value_typed": "fun {R : Set ℝ} {m n : ℕ} (z : ConditionalDriftTestPower.Ingredients R m n) =>\n  (z.1, fun (t : Fin n) =>\n    (z.2.1 (ConditionalDriftTestPower.signWord z.1 z.2.1 z.2.2.1 (↑t : ℕ)) * z.2.2.1 t, z.2.2.2 t))"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.clock",
+      "type": "ENNReal → ℕ → ℝ → NNReal",
+      "value": "fun (lam : ENNReal) (j : ℕ) (x : ℝ) => (∫ (y : ℝ) in 0..x, ConditionalDriftTestPower.clockDensity lam j y).toNNReal"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.clockDensity",
+      "type": "ENNReal → ℕ → ℝ → ℝ",
+      "value": "fun (lam : ENNReal) (j : ℕ) (x : ℝ) =>\n  if lam = 0 ∨ lam = ⊤ then 2 * x\n  else 2 * ↑j ^ 2 / lam.toReal * ConditionalDriftTestPower.skellamProb (lam.toNNReal * x.toNNReal) j",
+      "value_typed": "fun (lam : ENNReal) (j : ℕ) (x : ℝ) =>\n  if lam = 0 ∨ lam = ⊤ then 2 * x\n  else 2 * (↑j : ℝ) ^ 2 / lam.toReal * ConditionalDriftTestPower.skellamProb (lam.toNNReal * x.toNNReal) j"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.crashFraction",
+      "type": "{R : Set ℝ} → {m n : ℕ} → MeasureTheory.Measure ↑R → NNReal → ℝ → Fin n → ConditionalDriftTestPower.Record R m n → ℝ",
+      "type_typed": "{R : Set ℝ} →\n  {m n : ℕ} → MeasureTheory.Measure (↑R : Type) → NNReal → ℝ → Fin n → ConditionalDriftTestPower.Record R m n → ℝ",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (ν : MeasureTheory.Measure ↑R) (τ : NNReal) (r : ℝ) (t : Fin n)\n    (ω : ConditionalDriftTestPower.Record R m n) =>\n  ConditionalDriftTestPower.rho ν * √(ConditionalDriftTestPower.secondMoment ν) *\n      |ConditionalDriftTestPower.signDrift ν τ t ω| /\n    (r +\n      ConditionalDriftTestPower.rho ν * √(ConditionalDriftTestPower.secondMoment ν) *\n        |ConditionalDriftTestPower.signDrift ν τ t ω|)",
+      "value_typed": "fun {R : Set ℝ} {m n : ℕ} (ν : MeasureTheory.Measure (↑R : Type)) (τ : NNReal) (r : ℝ) (t : Fin n)\n    (ω : ConditionalDriftTestPower.Record R m n) =>\n  ConditionalDriftTestPower.rho ν * √(ConditionalDriftTestPower.secondMoment ν) *\n      |ConditionalDriftTestPower.signDrift ν τ t ω| /\n    (r +\n      ConditionalDriftTestPower.rho ν * √(ConditionalDriftTestPower.secondMoment ν) *\n        |ConditionalDriftTestPower.signDrift ν τ t ω|)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → NNReal"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → NNReal"
+          ],
+          "name": "ConditionalDriftTestPower.curveDist.eq_1",
+          "statement": "∀ (p q : C(NNReal, ℝ)), ConditionalDriftTestPower.curveDist p q = ∑' (l : ℕ), (1 / 2) ^ (l + 1) * ⨆ (τ : (↑(Set.Icc 0 ((↑l : NNReal) + 1)) : Type)), |(p : NNReal → ℝ) (↑τ : NNReal) - (q : NNReal → ℝ) (↑τ : NNReal)|"
+        }
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.curveDist",
+      "type": "C(NNReal, ℝ) → C(NNReal, ℝ) → ℝ",
+      "value": "fun (p q : C(NNReal, ℝ)) => ∑' (l : ℕ), (1 / 2) ^ (l + 1) * ⨆ (τ : ↑(Set.Icc 0 (↑l + 1))), |p ↑τ - q ↑τ|",
+      "value_typed": "fun (p q : C(NNReal, ℝ)) =>\n  ∑' (l : ℕ),\n    (1 / 2) ^ (l + 1) *\n      ⨆ (τ : (↑(Set.Icc 0 ((↑l : NNReal) + 1)) : Type)),\n        |(p : NNReal → ℝ) (↑τ : NNReal) - (q : NNReal → ℝ) (↑τ : NNReal)|"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.curveHausdorff",
+      "type": "Set C(NNReal, ℝ) → Set C(NNReal, ℝ) → ENNReal",
+      "value": "fun (A B : Set C(NNReal, ℝ)) =>\n  ⨅ (r : NNReal),\n    ⨅ (_ :\n      (∀ p ∈ A, ∃ q ∈ B, ConditionalDriftTestPower.curveDist p q ≤ ↑r) ∧\n        ∀ q ∈ B, ∃ p ∈ A, ConditionalDriftTestPower.curveDist p q ≤ ↑r),\n      ↑r",
+      "value_typed": "fun (A B : Set C(NNReal, ℝ)) =>\n  ⨅ (r : NNReal),\n    ⨅ (_ :\n      (∀ p ∈ A, ∃ q ∈ B, ConditionalDriftTestPower.curveDist p q ≤ (↑r : ℝ)) ∧\n        ∀ q ∈ B, ∃ p ∈ A, ConditionalDriftTestPower.curveDist p q ≤ (↑r : ℝ)),\n      (↑r : ENNReal)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.curveSpace",
+      "type": "Set C(NNReal, ℝ)",
+      "value": "{p : C(NNReal, ℝ) | ∀ (τ : NNReal), 0 ≤ p τ ∧ p τ ≤ 1}",
+      "value_typed": "{p : C(NNReal, ℝ) | ∀ (τ : NNReal), 0 ≤ (p : NNReal → ℝ) τ ∧ (p : NNReal → ℝ) τ ≤ 1}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.driftBound",
+      "type": "ℝ → ENNReal → ℕ → ℝ",
+      "value": "fun (ζ : ℝ) (lam : ENNReal) (j : ℕ) => if lam = 0 then ζ else if lam = ⊤ then 0 else ζ / ↑j",
+      "value_typed": "fun (ζ : ℝ) (lam : ENNReal) (j : ℕ) => if lam = 0 then ζ else if lam = ⊤ then 0 else ζ / (↑j : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.driftCap",
+      "type": "ℝ → ℕ → ℕ → ℝ",
+      "value": "fun (ζ : ℝ) (m n : ℕ) => ζ / √(ConditionalDriftTestPower.pairClock m n)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.history",
+      "type": "{R : Set ℝ} →\n  {m n : ℕ} → (t : Fin n) → ConditionalDriftTestPower.Record R m n → (Fin m → ℤˣ) × ({ s : Fin n // s < t } → ℤˣ × ↑R)",
+      "type_typed": "{R : Set ℝ} →\n  {m n : ℕ} →\n    (t : Fin n) → ConditionalDriftTestPower.Record R m n → (Fin m → ℤˣ) × ({ s : Fin n // s < t } → ℤˣ × (↑R : Type))",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (t : Fin n) (ω : ConditionalDriftTestPower.Record R m n) =>\n  (ω.1, fun (s : { s : Fin n // s < t }) => ω.2 ↑s)",
+      "value_typed": "fun {R : Set ℝ} {m n : ℕ} (t : Fin n) (ω : ConditionalDriftTestPower.Record R m n) =>\n  (ω.1, fun (s : { s : Fin n // s < t }) => ω.2 (↑s : Fin n))"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.ingredientLaw",
+      "type": "{R : Set ℝ} →\n  (m n : ℕ) → ℝ → MeasureTheory.Measure ↑R → MeasureTheory.Measure (ConditionalDriftTestPower.Ingredients R m n)",
+      "type_typed": "{R : Set ℝ} →\n  (m n : ℕ) →\n    ℝ → MeasureTheory.Measure (↑R : Type) → MeasureTheory.Measure (ConditionalDriftTestPower.Ingredients R m n)",
+      "value": "fun {R : Set ℝ} (m n : ℕ) (θ : ℝ) (ν : MeasureTheory.Measure ↑R) =>\n  (MeasureTheory.Measure.pi fun (x : Fin m) => ConditionalDriftTestPower.signLaw 0).prod\n    ((MeasureTheory.Measure.pi fun (x : Fin m → ℤˣ) => ConditionalDriftTestPower.signLaw 0).prod\n      ((MeasureTheory.Measure.pi fun (x : Fin n) => ConditionalDriftTestPower.signLaw θ).prod\n        (MeasureTheory.Measure.pi fun (x : Fin n) => ν)))",
+      "value_typed": "fun {R : Set ℝ} (m n : ℕ) (θ : ℝ) (ν : MeasureTheory.Measure (↑R : Type)) =>\n  (MeasureTheory.Measure.pi fun (x : Fin m) => ConditionalDriftTestPower.signLaw 0).prod\n    ((MeasureTheory.Measure.pi fun (x : Fin m → ℤˣ) => ConditionalDriftTestPower.signLaw 0).prod\n      ((MeasureTheory.Measure.pi fun (x : Fin n) => ConditionalDriftTestPower.signLaw θ).prod\n        (MeasureTheory.Measure.pi fun (x : Fin n) => ν)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.limitShift",
+      "type": "ℝ → ENNReal → ℝ → NNReal → ℝ",
+      "value": "fun (ζ : ℝ) (lam : ENNReal) (ρ : ℝ) (τ : NNReal) =>\n  if lam = 0 then max (ρ * ↑τ - ζ) 0\n  else\n    if lam = ⊤ then ρ * ↑τ\n    else\n      √(2 / lam.toReal *\n          ∫ (x : ℝ) in 0..1,\n            ∫ (a : ℕ × ℕ),\n              max (ρ * ↑τ * |↑a.1 - ↑a.2| - ζ) 0 ^\n                2 ∂(ProbabilityTheory.poissonMeasure (lam.toNNReal * x.toNNReal / 2)).prod\n                (ProbabilityTheory.poissonMeasure (lam.toNNReal * x.toNNReal / 2)))",
+      "value_typed": "fun (ζ : ℝ) (lam : ENNReal) (ρ : ℝ) (τ : NNReal) =>\n  if lam = 0 then max (ρ * (↑τ : ℝ) - ζ) 0\n  else\n    if lam = ⊤ then ρ * (↑τ : ℝ)\n    else\n      √(2 / lam.toReal *\n          ∫ (x : ℝ) in 0..1,\n            ∫ (a : ℕ × ℕ),\n              max (ρ * (↑τ : ℝ) * |(↑a.1 : ℝ) - (↑a.2 : ℝ)| - ζ) 0 ^\n                2 ∂(ProbabilityTheory.poissonMeasure (lam.toNNReal * x.toNNReal / 2)).prod\n                (ProbabilityTheory.poissonMeasure (lam.toNNReal * x.toNNReal / 2)))"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.lineSign",
+      "type": "{R : Set ℝ} → {m n : ℕ} → ConditionalDriftTestPower.Record R m n → ℕ → ℤˣ",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (ω : ConditionalDriftTestPower.Record R m n) (p : ℕ) =>\n  if h : p < m then ω.1 ⟨p, h⟩ else if h' : p - m < n then (ω.2 ⟨p - m, h'⟩).1 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.noiseMean",
+      "type": "ℕ → ℕ → NNReal → ℝ",
+      "value": "fun (m n : ℕ) (τ : NNReal) =>\n  √(min ↑τ √(ConditionalDriftTestPower.pairClock m n) / √(ConditionalDriftTestPower.pairClock m n))",
+      "value_typed": "fun (m n : ℕ) (τ : NNReal) =>\n  √(min (↑τ : ℝ) √(ConditionalDriftTestPower.pairClock m n) / √(ConditionalDriftTestPower.pairClock m n))"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.normalCDF",
+      "type": "ℝ → ℝ",
+      "value": "fun (x : ℝ) => ↑(ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1)) x",
+      "value_typed": "fun (x : ℝ) => (↑(ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1)) : ℝ → ℝ) x"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.normalQuantile",
+      "type": "ℝ → ℝ",
+      "value": "fun (b : ℝ) => sInf {x : ℝ | b ≤ ConditionalDriftTestPower.normalCDF x}"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.nullDensity",
+      "type": "{S : ConditionalDriftTestPower.GaussianPaths} →\n  {lam : ENNReal} → ConditionalDriftTestPower.SimpleField S lam → ConditionalDriftTestPower.SimpleField S lam → S.Ω → ℝ",
+      "value": "fun {S : ConditionalDriftTestPower.GaussianPaths} {lam : ENNReal} (u w : ConditionalDriftTestPower.SimpleField S lam)\n    (ω : S.Ω) =>\n  Real.exp\n    (u.integral ConditionalDriftTestPower.Score.price ω + w.integral ConditionalDriftTestPower.Score.orth ω -\n      (u.energy ω + w.energy ω) / 2)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.pairClock",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (m n : ℕ) => ↑n * (↑n - 1) / (2 * 2 ^ m)",
+      "value_typed": "fun (m n : ℕ) => (↑n : ℝ) * ((↑n : ℝ) - 1) / (2 * 2 ^ m)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.pastSigma",
+      "type": "{R : Set ℝ} → {m n : ℕ} → Fin n → MeasurableSpace (ConditionalDriftTestPower.Record R m n)",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (t : Fin n) => MeasurableSpace.comap (ConditionalDriftTestPower.history t) inferInstance"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.power",
+      "type": "{R : Set ℝ} → {m n : ℕ} → MeasureTheory.Measure ↑R → (ConditionalDriftTestPower.Record R m n → ℝ) → NNReal → ℝ",
+      "type_typed": "{R : Set ℝ} → {m n : ℕ} → MeasureTheory.Measure (↑R : Type) → (ConditionalDriftTestPower.Record R m n → ℝ) → NNReal → ℝ",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (ν : MeasureTheory.Measure ↑R) (φ : ConditionalDriftTestPower.Record R m n → ℝ)\n    (τ : NNReal) =>\n  ∫ (ω : ConditionalDriftTestPower.Record R m n), φ ω ∂ConditionalDriftTestPower.alternativeLaw m n ν τ",
+      "value_typed": "fun {R : Set ℝ} {m n : ℕ} (ν : MeasureTheory.Measure (↑R : Type)) (φ : ConditionalDriftTestPower.Record R m n → ℝ)\n    (τ : NNReal) =>\n  ∫ (ω : ConditionalDriftTestPower.Record R m n), φ ω ∂ConditionalDriftTestPower.alternativeLaw m n ν τ"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.priceChange",
+      "type": "{R : Set ℝ} → {m n : ℕ} → Fin n → ConditionalDriftTestPower.Record R m n → ℝ",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (t : Fin n) (ω : ConditionalDriftTestPower.Record R m n) =>\n  ConditionalDriftTestPower.signValue t ω * ↑(ω.2 t).2",
+      "value_typed": "fun {R : Set ℝ} {m n : ℕ} (t : Fin n) (ω : ConditionalDriftTestPower.Record R m n) =>\n  ConditionalDriftTestPower.signValue t ω * (↑(ω.2 t).2 : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.recordCurves",
+      "type": "{R : Set ℝ} → ℝ → ℝ → ℕ → ℕ → MeasureTheory.Measure ↑R → Set C(NNReal, ℝ)",
+      "type_typed": "{R : Set ℝ} → ℝ → ℝ → ℕ → ℕ → MeasureTheory.Measure (↑R : Type) → Set C(NNReal, ℝ)",
+      "value": "fun {R : Set ℝ} (α ζ : ℝ) (m n : ℕ) (ν : MeasureTheory.Measure ↑R) =>\n  {p : C(NNReal, ℝ) |\n    ∃ (φ : ConditionalDriftTestPower.Record R m n → ℝ),\n      ConditionalDriftTestPower.IsLevelTest α ζ φ ∧ ∀ (τ : NNReal), p τ = ConditionalDriftTestPower.power ν φ τ}",
+      "value_typed": "fun {R : Set ℝ} (α ζ : ℝ) (m n : ℕ) (ν : MeasureTheory.Measure (↑R : Type)) =>\n  {p : C(NNReal, ℝ) |\n    ∃ (φ : ConditionalDriftTestPower.Record R m n → ℝ),\n      ConditionalDriftTestPower.IsLevelTest α ζ φ ∧\n        ∀ (τ : NNReal), (p : NNReal → ℝ) τ = ConditionalDriftTestPower.power ν φ τ}"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.recordWord",
+      "type": "{R : Set ℝ} → {m n : ℕ} → ConditionalDriftTestPower.Record R m n → Fin n → Fin m → ℤˣ",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (ω : ConditionalDriftTestPower.Record R m n) (t : Fin n) (k : Fin m) =>\n  ConditionalDriftTestPower.lineSign ω (↑t + ↑k)",
+      "value_typed": "fun {R : Set ℝ} {m n : ℕ} (ω : ConditionalDriftTestPower.Record R m n) (t : Fin n) (k : Fin m) =>\n  ConditionalDriftTestPower.lineSign ω ((↑t : ℕ) + (↑k : ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.rho",
+      "type": "{R : Set ℝ} → MeasureTheory.Measure ↑R → ℝ",
+      "type_typed": "{R : Set ℝ} → MeasureTheory.Measure (↑R : Type) → ℝ",
+      "value": "fun {R : Set ℝ} (ν : MeasureTheory.Measure ↑R) => (∫ (r : ↑R), ↑r ∂ν) / √(ConditionalDriftTestPower.secondMoment ν)",
+      "value_typed": "fun {R : Set ℝ} (ν : MeasureTheory.Measure (↑R : Type)) =>\n  (∫ (r : (↑R : Type)), (↑r : ℝ) ∂ν) / √(ConditionalDriftTestPower.secondMoment ν)"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.secondMoment",
+      "type": "{R : Set ℝ} → MeasureTheory.Measure ↑R → ℝ",
+      "type_typed": "{R : Set ℝ} → MeasureTheory.Measure (↑R : Type) → ℝ",
+      "value": "fun {R : Set ℝ} (ν : MeasureTheory.Measure ↑R) => ∫ (r : ↑R), ↑r ^ 2 ∂ν",
+      "value_typed": "fun {R : Set ℝ} (ν : MeasureTheory.Measure (↑R : Type)) => ∫ (r : (↑R : Type)), (↑r : ℝ) ^ 2 ∂ν"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.shiftWord",
+      "type": "{m : ℕ} → (Fin m → ℤˣ) → ℤˣ → Fin m → ℤˣ",
+      "value": "fun {m : ℕ} (w : Fin m → ℤˣ) (s : ℤˣ) (k : Fin m) => if h : ↑k + 1 < m then w ⟨↑k + 1, h⟩ else s",
+      "value_typed": "fun {m : ℕ} (w : Fin m → ℤˣ) (s : ℤˣ) (k : Fin m) => if h : (↑k : ℕ) + 1 < m then w ⟨(↑k : ℕ) + 1, h⟩ else s"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.signDrift",
+      "type": "{R : Set ℝ} → {m n : ℕ} → MeasureTheory.Measure ↑R → NNReal → Fin n → ConditionalDriftTestPower.Record R m n → ℝ",
+      "type_typed": "{R : Set ℝ} →\n  {m n : ℕ} → MeasureTheory.Measure (↑R : Type) → NNReal → Fin n → ConditionalDriftTestPower.Record R m n → ℝ",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (ν : MeasureTheory.Measure ↑R) (τ : NNReal) (t : Fin n) =>\n  (ConditionalDriftTestPower.alternativeLaw m n ν τ)[ConditionalDriftTestPower.signValue t |\n    ConditionalDriftTestPower.pastSigma t]",
+      "value_typed": "fun {R : Set ℝ} {m n : ℕ} (ν : MeasureTheory.Measure (↑R : Type)) (τ : NNReal) (t : Fin n) =>\n  (ConditionalDriftTestPower.alternativeLaw m n ν τ)[ConditionalDriftTestPower.signValue t |\n    ConditionalDriftTestPower.pastSigma t]"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConditionalDriftTestPower.signLaw.eq_1",
+          "statement": "∀ (θ : ℝ), ConditionalDriftTestPower.signLaw θ = ENNReal.ofReal ((1 + θ) / 2) • MeasureTheory.Measure.dirac 1 + ENNReal.ofReal ((1 - θ) / 2) • MeasureTheory.Measure.dirac (-1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.signLaw",
+      "type": "ℝ → MeasureTheory.Measure ℤˣ",
+      "value": "fun (θ : ℝ) =>\n  ENNReal.ofReal ((1 + θ) / 2) • MeasureTheory.Measure.dirac 1 +\n    ENNReal.ofReal ((1 - θ) / 2) • MeasureTheory.Measure.dirac (-1)"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.signValue",
+      "type": "{R : Set ℝ} → {m n : ℕ} → Fin n → ConditionalDriftTestPower.Record R m n → ℝ",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (t : Fin n) (ω : ConditionalDriftTestPower.Record R m n) => ↑↑(ω.2 t).1",
+      "value_typed": "fun {R : Set ℝ} {m n : ℕ} (t : Fin n) (ω : ConditionalDriftTestPower.Record R m n) => (↑(↑(ω.2 t).1 : ℤ) : ℝ)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConditionalDriftTestPower.signWord.eq_1",
+          "statement": "∀ {m n : ℕ} (s₀ : Fin m → ℤˣ) (H : (Fin m → ℤˣ) → ℤˣ) (E : Fin n → ℤˣ), ConditionalDriftTestPower.signWord s₀ H E 0 = s₀"
+        },
+        {
+          "name": "ConditionalDriftTestPower.signWord.eq_2",
+          "statement": "∀ {m n : ℕ} (s₀ : Fin m → ℤˣ) (H : (Fin m → ℤˣ) → ℤˣ) (E : Fin n → ℤˣ) (t : ℕ), ConditionalDriftTestPower.signWord s₀ H E t.succ = if h : t < n then ConditionalDriftTestPower.shiftWord (ConditionalDriftTestPower.signWord s₀ H E t) (H (ConditionalDriftTestPower.signWord s₀ H E t) * E ⟨t, h⟩) else ConditionalDriftTestPower.signWord s₀ H E t"
+        }
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.signWord",
+      "type": "{m n : ℕ} → (Fin m → ℤˣ) → ((Fin m → ℤˣ) → ℤˣ) → (Fin n → ℤˣ) → ℕ → Fin m → ℤˣ",
+      "value": "fun {m n : ℕ} (s₀ : Fin m → ℤˣ) (H : (Fin m → ℤˣ) → ℤˣ) (E : Fin n → ℤˣ) (x : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => Fin m → ℤˣ) x (ConditionalDriftTestPower.signWord._f s₀ H E)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.skellamProb",
+      "type": "NNReal → ℕ → ℝ",
+      "value": "fun (y : NNReal) (j : ℕ) =>\n  ((ProbabilityTheory.poissonMeasure (y / 2)).prod (ProbabilityTheory.poissonMeasure (y / 2))).real\n    {a : ℕ × ℕ | |↑a.1 - ↑a.2| = ↑j}",
+      "value_typed": "fun (y : NNReal) (j : ℕ) =>\n  ((ProbabilityTheory.poissonMeasure (y / 2)).prod (ProbabilityTheory.poissonMeasure (y / 2))).real\n    {a : ℕ × ℕ | |(↑a.1 : ℤ) - (↑a.2 : ℤ)| = (↑j : ℤ)}"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.supRadius",
+      "type": "Set ℝ → ENNReal",
+      "value": "fun (R : Set ℝ) => ⨆ r ∈ R, ENNReal.ofReal r"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.tailMoment",
+      "type": "{R : Set ℝ} → MeasureTheory.Measure ↑R → ℝ → ENNReal",
+      "type_typed": "{R : Set ℝ} → MeasureTheory.Measure (↑R : Type) → ℝ → ENNReal",
+      "value": "fun {R : Set ℝ} (ν : MeasureTheory.Measure ↑R) (K : ℝ) =>\n  ∫⁻ (r : ↑R) in {r : ↑R | K * ConditionalDriftTestPower.secondMoment ν < ↑r ^ 2},\n    ENNReal.ofReal (↑r ^ 2 / ConditionalDriftTestPower.secondMoment ν) ∂ν",
+      "value_typed": "fun {R : Set ℝ} (ν : MeasureTheory.Measure (↑R : Type)) (K : ℝ) =>\n  ∫⁻ (r : (↑R : Type)) in {r : (↑R : Type) | K * ConditionalDriftTestPower.secondMoment ν < (↑r : ℝ) ^ 2},\n    ENNReal.ofReal ((↑r : ℝ) ^ 2 / ConditionalDriftTestPower.secondMoment ν) ∂ν"
+    },
+    {
+      "kind": "def",
+      "name": "ConditionalDriftTestPower.wordScore",
+      "type": "{R : Set ℝ} → {m n : ℕ} → Fin n → ConditionalDriftTestPower.Record R m n → ℝ",
+      "value": "fun {R : Set ℝ} {m n : ℕ} (t : Fin n) (ω : ConditionalDriftTestPower.Record R m n) =>\n  ∑ i : Fin n with i < t ∧ ConditionalDriftTestPower.recordWord ω i = ConditionalDriftTestPower.recordWord ω t,\n    ConditionalDriftTestPower.signValue i ω"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.IsFeasible",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.altDensity",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.endSum",
+      "details": [
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.pathSigma",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.GaussianPaths.region",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsLevelTest",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsNullLaw",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsRegime.mk",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.IsRegime.rec",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.WordDesign.radiusRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.WordDesign.radiusRatio",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.bestPower",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.clock",
+      "details": [
+        "Real.toNNReal",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.clockDensity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.clockDensity",
+      "details": [
+        "ENNReal.toNNReal",
+        "ENNReal.toReal",
+        "Real.toNNReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.crashFraction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.crashFraction",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.curveDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.curveDist",
+      "details": [
+        "iSup",
+        "tsum"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.curveHausdorff",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.driftBound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.driftCap",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.driftCap",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.gaussian_model_well_defined",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.limitShift",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at NNReal",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.limitShift",
+      "details": [
+        "ENNReal.toNNReal",
+        "ENNReal.toReal",
+        "MeasureTheory.integral",
+        "Real.sqrt",
+        "Real.toNNReal",
+        "intervalIntegral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.lineSign",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.marked_word_power",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.sqrt",
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.noiseMean",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.noiseMean",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.normalQuantile",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.nullDensity",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.pairClock",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.power",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.rho",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.rho",
+      "details": [
+        "MeasureTheory.integral",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.secondMoment",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.signLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.sign_drift_formula",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.sign_drift_formula",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.skellamProb",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at NNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.supRadius",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConditionalDriftTestPower.tailMoment",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ConditionalDriftTestPower.GaussianPaths.memLp_two",
+      "statement": "∀ (S : ConditionalDriftTestPower.GaussianPaths) (z : ConditionalDriftTestPower.Score × ℕ) (t : NNReal), MeasureTheory.MemLp (S.W z t) 2 S.P",
+      "statement_sha256": "a7f8d9323e6f5ab852f497f959707df929d0f410a4c42f60e1c8d6ba26fcce99"
+    },
+    {
+      "name": "ConditionalDriftTestPower.gaussianPaths_exist",
+      "statement": "Nonempty ConditionalDriftTestPower.GaussianPaths",
+      "statement_sha256": "ae6794c0683160b8f25e0f93b5e567e48202c5a150f290a296859a51a70de28f"
+    },
+    {
+      "name": "ConditionalDriftTestPower.gaussian_model_well_defined",
+      "statement": "∀ (S : ConditionalDriftTestPower.GaussianPaths) {ζ : ℝ}, 0 < ζ → ∀ (lam : ENNReal) {ρ : ℝ}, 0 < ρ ∧ ρ < 1 → HasSum (fun (j : ConditionalDriftTestPower.Channel lam) => ↑(ConditionalDriftTestPower.clock lam (↑j) 1)) 1 ∧ (∀ (a : ConditionalDriftTestPower.Score), Summable fun (j : ConditionalDriftTestPower.Channel lam) => MeasureTheory.MemLp.toLp (S.W (a, ↑j) (ConditionalDriftTestPower.clock lam (↑j) 1)) ⋯) ∧ (∀ (u w : ConditionalDriftTestPower.SimpleField S lam), u.IsBounded ζ → MeasureTheory.Integrable (ConditionalDriftTestPower.nullDensity u w) S.P ∧ ∫ (ω : S.Ω), ConditionalDriftTestPower.nullDensity u w ω ∂S.P = 1) ∧ (∀ (τ : NNReal), MeasureTheory.Integrable (S.altDensity lam ρ τ) S.P ∧ ∫ (ω : S.Ω), S.altDensity lam ρ τ ω ∂S.P = 1) ∧ ∀ (α : ℝ), S.region α ζ lam ρ ⊆ ConditionalDriftTestPower.curveSpace ∧ ∀ (f : S.Ω → ℝ), S.IsFeasible α ζ lam f → ∃ p ∈ S.region α ζ lam ρ, ∀ (τ : NNReal), p τ = ∫ (ω : S.Ω), f ω * S.altDensity lam ρ τ ω ∂S.P",
+      "statement_sha256": "7b2550cc9ff98b056eafc34ebebf827d8d70797313f139a2f9e44715a3ea1bae",
+      "statement_typed": "∀ (S : ConditionalDriftTestPower.GaussianPaths) {ζ : ℝ}, 0 < ζ → ∀ (lam : ENNReal) {ρ : ℝ}, 0 < ρ ∧ ρ < 1 → HasSum (fun (j : ConditionalDriftTestPower.Channel lam) => (↑(ConditionalDriftTestPower.clock lam (↑j : ℕ) 1) : ℝ)) 1 ∧ (∀ (a : ConditionalDriftTestPower.Score), Summable fun (j : ConditionalDriftTestPower.Channel lam) => MeasureTheory.MemLp.toLp (S.W (a, (↑j : ℕ)) (ConditionalDriftTestPower.clock lam (↑j : ℕ) 1)) ⋯) ∧ (∀ (u w : ConditionalDriftTestPower.SimpleField S lam), u.IsBounded ζ → MeasureTheory.Integrable (ConditionalDriftTestPower.nullDensity u w) S.P ∧ ∫ (ω : S.Ω), ConditionalDriftTestPower.nullDensity u w ω ∂S.P = 1) ∧ (∀ (τ : NNReal), MeasureTheory.Integrable (S.altDensity lam ρ τ) S.P ∧ ∫ (ω : S.Ω), S.altDensity lam ρ τ ω ∂S.P = 1) ∧ ∀ (α : ℝ), S.region α ζ lam ρ ⊆ ConditionalDriftTestPower.curveSpace ∧ ∀ (f : S.Ω → ℝ), S.IsFeasible α ζ lam f → ∃ p ∈ S.region α ζ lam ρ, ∀ (τ : NNReal), (p : NNReal → ℝ) τ = ∫ (ω : S.Ω), f ω * S.altDensity lam ρ τ ω ∂S.P"
+    },
+    {
+      "name": "ConditionalDriftTestPower.marked_word_power",
+      "statement": "∀ (S : ConditionalDriftTestPower.GaussianPaths) {α ζ : ℝ}, 0 < α ∧ α < 1 → 0 < ζ → ((∀ (d : ConditionalDriftTestPower.WordDesign) (τ : NNReal), ↑τ ≤ √d.h → ∀ r ∈ d.radii, ∀ (φ : ConditionalDriftTestPower.Record d.radii d.m d.n → ℝ), ConditionalDriftTestPower.IsTest φ → (∀ (Q : MeasureTheory.Measure (ConditionalDriftTestPower.Record d.radii d.m d.n)), ConditionalDriftTestPower.IsMartingaleLaw Q → ∫ (ω : ConditionalDriftTestPower.Record d.radii d.m d.n), φ ω ∂Q ≤ α) → ConditionalDriftTestPower.power d.law φ τ ≤ α + ∫ (ω : ConditionalDriftTestPower.Record d.radii d.m d.n), min 1 (∑ t : Fin d.n, ConditionalDriftTestPower.crashFraction d.law τ r t ω) ∂ConditionalDriftTestPower.alternativeLaw d.m d.n d.law τ) ∧ ∀ (d : ConditionalDriftTestPower.WordDesign), ConditionalDriftTestPower.supRadius d.radii = ⊤ → ∀ (τ : NNReal), ↑τ ≤ √d.h → d.beta α ζ τ = α) ∧ (∀ (d : ℕ → ConditionalDriftTestPower.WordDesign) (lam : ENNReal), ConditionalDriftTestPower.IsRegime d lam → Filter.Tendsto (fun (N : ℕ) => (d N).radiusRatio) Filter.atTop (nhds ⊤) → ∀ (T : NNReal), Filter.Tendsto (fun (N : ℕ) => ⨆ (τ : ↑(Set.Icc 0 T)), |(d N).beta α ζ ↑τ - α|) Filter.atTop (nhds 0)) ∧ ∀ (d : ℕ → ConditionalDriftTestPower.WordDesign) (lam : ENNReal) (ρ : ℝ), ConditionalDriftTestPower.IsRegime d lam → Filter.Tendsto (fun (N : ℕ) => (d N).radiusRatio) Filter.atTop (nhds 0) → 0 < ρ → ρ < 1 → Filter.Tendsto (fun (N : ℕ) => ConditionalDriftTestPower.rho (d N).law) Filter.atTop (nhds ρ) → ConditionalDriftTestPower.HasNegligibleTails d → Filter.Tendsto (fun (N : ℕ) => ConditionalDriftTestPower.curveHausdorff (closure ((d N).curves α ζ)) (closure (S.region α ζ lam ρ))) Filter.atTop (nhds 0) ∧ ∀ (τ : NNReal), Filter.Tendsto (fun (N : ℕ) => (d N).beta α ζ τ) Filter.atTop (nhds (ConditionalDriftTestPower.normalCDF (ConditionalDriftTestPower.normalQuantile α + ConditionalDriftTestPower.limitShift ζ lam ρ τ)))",
+      "statement_sha256": "72d1e2a1267a41ac505d3123685076f20b8b1dcb6f77a82e27e78858dfc46d5d",
+      "statement_typed": "∀ (S : ConditionalDriftTestPower.GaussianPaths) {α ζ : ℝ}, 0 < α ∧ α < 1 → 0 < ζ → ((∀ (d : ConditionalDriftTestPower.WordDesign) (τ : NNReal), (↑τ : ℝ) ≤ √d.h → ∀ r ∈ d.radii, ∀ (φ : ConditionalDriftTestPower.Record d.radii d.m d.n → ℝ), ConditionalDriftTestPower.IsTest φ → (∀ (Q : MeasureTheory.Measure (ConditionalDriftTestPower.Record d.radii d.m d.n)), ConditionalDriftTestPower.IsMartingaleLaw Q → ∫ (ω : ConditionalDriftTestPower.Record d.radii d.m d.n), φ ω ∂Q ≤ α) → ConditionalDriftTestPower.power d.law φ τ ≤ α + ∫ (ω : ConditionalDriftTestPower.Record d.radii d.m d.n), min 1 (∑ t : Fin d.n, ConditionalDriftTestPower.crashFraction d.law τ r t ω) ∂ConditionalDriftTestPower.alternativeLaw d.m d.n d.law τ) ∧ ∀ (d : ConditionalDriftTestPower.WordDesign), ConditionalDriftTestPower.supRadius d.radii = ⊤ → ∀ (τ : NNReal), (↑τ : ℝ) ≤ √d.h → d.beta α ζ τ = α) ∧ (∀ (d : ℕ → ConditionalDriftTestPower.WordDesign) (lam : ENNReal), ConditionalDriftTestPower.IsRegime d lam → Filter.Tendsto (fun (N : ℕ) => (d N).radiusRatio) Filter.atTop (nhds ⊤) → ∀ (T : NNReal), Filter.Tendsto (fun (N : ℕ) => ⨆ (τ : (↑(Set.Icc 0 T) : Type)), |(d N).beta α ζ (↑τ : NNReal) - α|) Filter.atTop (nhds 0)) ∧ ∀ (d : ℕ → ConditionalDriftTestPower.WordDesign) (lam : ENNReal) (ρ : ℝ), ConditionalDriftTestPower.IsRegime d lam → Filter.Tendsto (fun (N : ℕ) => (d N).radiusRatio) Filter.atTop (nhds 0) → 0 < ρ → ρ < 1 → Filter.Tendsto (fun (N : ℕ) => ConditionalDriftTestPower.rho (d N).law) Filter.atTop (nhds ρ) → ConditionalDriftTestPower.HasNegligibleTails d → Filter.Tendsto (fun (N : ℕ) => ConditionalDriftTestPower.curveHausdorff (closure ((d N).curves α ζ)) (closure (S.region α ζ lam ρ))) Filter.atTop (nhds 0) ∧ ∀ (τ : NNReal), Filter.Tendsto (fun (N : ℕ) => (d N).beta α ζ τ) Filter.atTop (nhds (ConditionalDriftTestPower.normalCDF (ConditionalDriftTestPower.normalQuantile α + ConditionalDriftTestPower.limitShift ζ lam ρ τ)))"
+    },
+    {
+      "name": "ConditionalDriftTestPower.record_power_curves",
+      "statement": "∀ (d : ConditionalDriftTestPower.WordDesign) (α ζ : ℝ), d.curves α ζ ⊆ ConditionalDriftTestPower.curveSpace ∧ ∀ (φ : ConditionalDriftTestPower.Record d.radii d.m d.n → ℝ), ConditionalDriftTestPower.IsLevelTest α ζ φ → ∃ p ∈ d.curves α ζ, ∀ (τ : NNReal), p τ = ConditionalDriftTestPower.power d.law φ τ",
+      "statement_sha256": "5d956761cd63be38f4b70e1ee469b898cdbe65fb94a594c610794904412193ac",
+      "statement_typed": "∀ (d : ConditionalDriftTestPower.WordDesign) (α ζ : ℝ), d.curves α ζ ⊆ ConditionalDriftTestPower.curveSpace ∧ ∀ (φ : ConditionalDriftTestPower.Record d.radii d.m d.n → ℝ), ConditionalDriftTestPower.IsLevelTest α ζ φ → ∃ p ∈ d.curves α ζ, ∀ (τ : NNReal), (p : NNReal → ℝ) τ = ConditionalDriftTestPower.power d.law φ τ"
+    },
+    {
+      "name": "ConditionalDriftTestPower.sign_drift_formula",
+      "statement": "∀ (d : ConditionalDriftTestPower.WordDesign) (τ : NNReal), ↑τ < √d.h → ∀ (t : Fin d.n), ConditionalDriftTestPower.signDrift d.law τ t =ᵐ[ConditionalDriftTestPower.alternativeLaw d.m d.n d.law τ] fun (ω : ConditionalDriftTestPower.Record d.radii d.m d.n) => √(↑τ / √d.h) * Real.tanh (ConditionalDriftTestPower.wordScore t ω * Real.artanh √(↑τ / √d.h))",
+      "statement_sha256": "51dc3f3f2828281621e1f8398fe0f8c013c19095467a9115f47f965a2cd1bf4a",
+      "statement_typed": "∀ (d : ConditionalDriftTestPower.WordDesign) (τ : NNReal), (↑τ : ℝ) < √d.h → ∀ (t : Fin d.n), ConditionalDriftTestPower.signDrift d.law τ t =ᵐ[ConditionalDriftTestPower.alternativeLaw d.m d.n d.law τ] fun (ω : ConditionalDriftTestPower.Record d.radii d.m d.n) => √((↑τ : ℝ) / √d.h) * Real.tanh (ConditionalDriftTestPower.wordScore t ω * Real.artanh √((↑τ : ℝ) / √d.h))"
+    }
+  ]
+}

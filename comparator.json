@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ConditionalDriftTestPower.marked_word_power",
+    "ConditionalDriftTestPower.sign_drift_formula",
+    "ConditionalDriftTestPower.record_power_curves",
+    "ConditionalDriftTestPower.gaussianPaths_exist",
+    "ConditionalDriftTestPower.gaussian_model_well_defined"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": false
+}

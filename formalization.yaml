@@ -1,0 +1,396 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Power of conditional drift tests"
+  description: "Observe m≥1 initial signs and n≥2 changes X_t=S_tR_t, S_t=±1, with magnitudes R_t in a Borel set in (0,∞). The null consists of all laws with E X_t²<∞ and |E(X_t|past)| ≤ (ζ/√h)√E(X_t²|past) almost surely for all t, h=n(n-1)/2^(m+1). Under the alternative, fair initial signs, a fair hidden sign for each m-word, noises of mean √(min(τ,√h)/√h) and magnitudes of law ν_N are independent. S_t is the current word’s hidden sign times noise. Let M_N be the supremum of the set, v_N=E R², ρ_N=E R/√v_N, 0<α<1, ζ>0. Let m,n,h → ∞ and n/2^m → λ∈[0,∞]. If M_N/√(v_N min(n,h)) → ∞, the best power of level-α tests tends to α, uniformly for bounded τ. If this ratio tends to 0, ρ_N → ρ∈(0,1) and R²/v_N has negligible tails, the closed set of power curves converges in Hausdorff distance to that of a Gaussian path model. A finite positive limit of the ratio is not treated, and no rate is given. Lean proves 5 of 5 compared statements. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/power-of-conditional-drift-tests"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.ST", "math.PR", "q-fin.ST"]
+  msc2020: ["62G10", "62M02", "60J65"]
+
+sources:
+  - title: "Power of conditional drift tests"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25830109"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25830109"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion result page with the written proof. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/power-of-conditional-drift-tests."
+  - title: "Sequential testing of conditionally constrained hypotheses"
+    authors:
+      - "Eugenio Clerico"
+    id: "https://arxiv.org/abs/2606.06769"
+    type: paper
+    location: "arXiv:2606.06769"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Related work. For tests of a conditional mean constraint, every e-process is dominated by a predictable product of one-step e-variables. The search log derives from its Theorem 1 the equality β = α for unbounded magnitudes in Part (A), which is proved again in Lean in marked_word_power. The bound for finite magnitudes and the limits are not treated there."
+  - title: "The Nonexistence of Certain Statistical Procedures in Nonparametric Problems"
+    authors:
+      - "R. R. Bahadur"
+      - "L. J. Savage"
+    id: "https://doi.org/10.1214/aoms/1177728077"
+    type: paper
+    location: "doi:10.1214/aoms/1177728077"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Related work. For independent observations, no bounded test can separate means over large convex families of laws. Applied one step at a time, this gives the equality β = α for unbounded magnitudes in Part (A), which is proved again in Lean in marked_word_power. The bound for finite magnitudes and the limits do not follow from it. Not opened for this comparison; the theorem is taken from the restatement listed next. Archived Project Euclid PDF URL recorded in the search log: https://web.archive.org/web/20231115155435id_/https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-27/issue-4/The-Nonexistence-of-Certain-Statistical-Procedures-in-Nonparametric-Problems/10.1214/aoms/1177728077.pdf."
+  - title: "Impossible Inference in Econometrics: Theory and Applications"
+    authors:
+      - "Marinho Bertanha"
+      - "Marcelo J. Moreira"
+    id: "https://arxiv.org/abs/1612.02024"
+    type: paper
+    location: "arXiv:1612.02024"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Related work. Restates the theorem of Bahadur and Savage as density of the null hypothesis in total variation. The equality β = α for unbounded magnitudes in Part (A), which follows from it one step at a time, is proved again in Lean in marked_word_power."
+  - title: "On Non-parametric Testing, the Uniform Behaviour of the t-test, and Related Problems"
+    authors:
+      - "Joseph P. Romano"
+    id: "https://doi.org/10.1111/j.1467-9469.2004.00407.x"
+    type: paper
+    location: "doi:10.1111/j.1467-9469.2004.00407.x"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Extensions of nonparametric impossibility results, and uniform rejection probabilities of the t-test under an integrability condition."
+  - title: "The 'Peso Problem' in Testing the Efficiency of Forward Exchange Markets"
+    authors:
+      - "William S. Krasker"
+    id: "https://doi.org/10.1016/0304-3932(80)90031-8"
+    type: paper
+    location: "doi:10.1016/0304-3932(80)90031-8"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Standard tests of forward market efficiency can be invalid when large price moves are rare."
+  - title: "Estimating means of bounded random variables by betting"
+    authors:
+      - "Ian Waudby-Smith"
+      - "Aaditya Ramdas"
+    id: "https://arxiv.org/abs/2010.09686"
+    type: paper
+    location: "arXiv:2010.09686"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Confidence sequences for bounded observations with a fixed conditional mean, from betting martingales."
+  - title: "Asymptotic Representations for Sequential Decisions, Adaptive Experiments, and Batched Bandits"
+    authors:
+      - "Keisuke Hirano"
+      - "Jack R. Porter"
+    id: "https://arxiv.org/abs/2302.03117"
+    type: paper
+    location: "arXiv:2302.03117"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Limit distributions for adaptive designs chosen by the experimenter. A null hypothesis with a drift chosen by nature is not treated there."
+  - title: "Weak Signal Asymptotics for Sequentially Randomized Experiments"
+    authors:
+      - "Xu Kuang"
+      - "Stefan Wager"
+    id: "https://arxiv.org/abs/2101.09855"
+    type: paper
+    location: "arXiv:2101.09855"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Diffusion limits for sequentially randomized experiments."
+  - title: "A generalized Neyman-Pearson lemma for sublinear expectations"
+    authors:
+      - "Chuanfeng Sun"
+      - "Shaolin Ji"
+    id: "https://arxiv.org/abs/1605.05094"
+    type: paper
+    location: "arXiv:1605.05094"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. A Neyman-Pearson lemma for families of probability measures."
+  - title: "Neighborhoods as Nuisance Parameters? Robustness vs. Semiparametrics"
+    authors:
+      - "Helmut Rieder"
+    id: "https://arxiv.org/abs/1412.1711"
+    type: paper
+    location: "arXiv:1412.1711"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Asymptotic power against local neighbourhoods by projection on convex sets of tangents, for independent observations."
+  - title: "Optimal e-value testing for properly constrained hypotheses"
+    authors:
+      - "Eugenio Clerico"
+    id: "https://arxiv.org/abs/2412.21125"
+    type: paper
+    location: "arXiv:2412.21125"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Optimal sets of one-step e-variables under finitely many constraints."
+  - title: "Testing the Martingale Hypothesis"
+    authors:
+      - "Peter C. B. Phillips"
+      - "Sainan Jin"
+    id: "https://cowles.yale.edu/sites/default/files/2022-08/d1912.pdf"
+    type: paper
+    location: "https://cowles.yale.edu/sites/default/files/2022-08/d1912.pdf"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Limit theory of selected statistics for the martingale hypothesis with a shrinking drift."
+  - title: "A statistical test of market efficiency based on information theory"
+    authors:
+      - "Xavier Brouty"
+      - "Matthieu Garcin"
+    id: "https://arxiv.org/abs/2208.11976"
+    type: paper
+    location: "arXiv:2208.11976"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. An entropy test of the efficient market hypothesis."
+  - title: "Price predictability at ultra-high frequency: Entropy-based randomness test"
+    authors:
+      - "Andrey Shternshis"
+      - "Stefano Marmi"
+    id: "https://arxiv.org/abs/2312.16637"
+    type: paper
+    location: "arXiv:2312.16637"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. An entropy test of the predictability of price sequences."
+  - title: "Entropy and Randomness of Financial Time Series: Models, Tests, Applications"
+    authors:
+      - "Silvia Onofri"
+      - "Andrey Shternshis"
+      - "Stefano Marmi"
+    id: "https://arxiv.org/abs/2612.36754"
+    type: paper
+    location: "arXiv:2612.36754"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. A survey of entropy measures and tests of randomness for financial time series."
+  - title: "Minimax Testing of Identity to a Reference Ergodic Markov Chain"
+    authors:
+      - "Geoffrey Wolfer"
+      - "Aryeh Kontorovich"
+    id: "https://arxiv.org/abs/1902.00080"
+    type: paper
+    location: "arXiv:1902.00080"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Sample complexity for testing a single Markov chain."
+  - title: "Hypothesis Testing For Densities and High-Dimensional Multinomials: Sharp Local Minimax Rates"
+    authors:
+      - "Sivaraman Balakrishnan"
+      - "Larry Wasserman"
+    id: "https://arxiv.org/abs/1706.10003"
+    type: paper
+    location: "arXiv:1706.10003"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Local minimax rates for goodness of fit."
+  - title: "Sequential One-Sided Hypothesis Testing of Markov Chains"
+    authors:
+      - "Greg Fields"
+      - "Tara Javidi"
+      - "Shubhanshu Shekhar"
+    id: "https://arxiv.org/abs/2501.13187"
+    type: paper
+    location: "arXiv:2501.13187"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Sequential tests against a known Markov chain."
+  - title: "The Sparse Poisson Means Model"
+    authors:
+      - "Ery Arias-Castro"
+      - "Meng Wang"
+    id: "https://arxiv.org/abs/1505.01247"
+    type: paper
+    location: "arXiv:1505.01247"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Detection boundaries for sparse Poisson mixtures."
+  - title: "Decision trees unearth return sign correlation in the S&P 500"
+    authors:
+      - "Lucas Fievet"
+      - "Didier Sornette"
+    id: "https://arxiv.org/abs/1610.03724"
+    type: paper
+    location: "arXiv:1610.03724"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. An empirical study of return signs that depend on past patterns."
+  - title: "Truthful and Admissible Principal--Agent Testing with Nuisance Parameters"
+    authors:
+      - "Aaditya Ramdas"
+    id: "https://arxiv.org/abs/2610.41283"
+    type: paper
+    location: "arXiv:2610.41283"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Contracts built from e-values that reward honest reports, with nuisance parameters."
+  - title: "Fundamental Limits and Surprises in Statistical Inference for Mean"
+    authors:
+      - "Arun Kumar Kuchibhotla"
+    id: "https://arxiv.org/abs/2612.00728"
+    type: paper
+    location: "arXiv:2612.00728"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Limits for the width of confidence intervals for a mean, for independent observations."
+  - title: "Testing mean and variance by e-processes"
+    authors:
+      - "Yixuan Fan"
+      - "Zhanyi Jiao"
+      - "Ruodu Wang"
+    id: "https://arxiv.org/abs/2301.12480"
+    type: paper
+    location: "arXiv:2301.12480"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. E-values and p-values for hypotheses that specify the conditional mean and variance."
+  - title: "On the optimality of coin-betting for mean estimation"
+    authors:
+      - "Eugenio Clerico"
+    id: "https://arxiv.org/abs/2412.02640"
+    type: paper
+    location: "arXiv:2412.02640"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. All admissible e-variables and e-processes for the mean of a bounded variable."
+  - title: "Can We Stop the Backtest Yet? Anytime-Valid Promotion Tests for Adaptive Financial Research Agents"
+    authors:
+      - "Eric Benhamou"
+      - "Jean-Jacques Ohana"
+      - "Beatrice Guez"
+      - "Ethan Setrouk"
+      - "Chamyl Saadi"
+      - "Thomas Jacquot"
+    id: "https://arxiv.org/abs/2611.03384"
+    type: paper
+    location: "arXiv:2611.03384"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Error control for trading rules that are created and tested over time."
+  - title: "Optimal Rate Confidence Interval for Heavy-Tailed Means"
+    authors:
+      - "Abhik Rana"
+      - "Sarvesh Ravichandran Iyer"
+      - "Vikas Deep"
+      - "Sandeep Juneja"
+    id: "https://arxiv.org/abs/2611.36050"
+    type: paper
+    location: "arXiv:2611.36050"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Confidence intervals for a mean from independent observations with a known moment bound."
+  - title: "Finite and large sample distribution-free inference in linear median regressions under heteroskedasticity and nonlinear dependence of unknown form"
+    authors:
+      - "Elise Coudin"
+      - "Jean-Marie Dufour"
+    id: "https://www.tse-fr.eu/sites/default/files/medias/doc/conf/jjl/papers/7coudin.pdf"
+    type: paper
+    location: "https://www.tse-fr.eu/sites/default/files/medias/doc/conf/jjl/papers/7coudin.pdf"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Sign-based inference in median regression, under a condition on conditional medians."
+  - title: "Formalization of Brownian motion in Lean"
+    authors:
+      - "Rémy Degenne"
+      - "David Ledvinka"
+      - "Etienne Marion"
+      - "Peter Pfaffelhuber"
+    id: "https://arxiv.org/abs/2511.20118"
+    type: paper
+    location: "arXiv:2511.20118"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Related work. An independent construction of Brownian motion in Lean. No code is shared. The existence of Brownian motion with almost surely continuous paths is proved again here, in gaussianPaths_exist."
+  - title: "Poisson generic sequences"
+    authors:
+      - "Nicolás Álvarez"
+      - "Verónica Becher"
+      - "Martín Mereb"
+    id: "https://arxiv.org/abs/2202.01632"
+    type: paper
+    location: "arXiv:2202.01632"
+    relationship: background
+    author_endorsement: n/a
+    note: "Related work. Theorem 1 gives the Peres and Weiss Poisson limit for a uniformly sampled word. Here the word is the current one and earlier visits are counted separately by the sign they emitted."
+  - title: "Generalized Neyman-Pearson lemma via convex duality"
+    authors:
+      - "Jakša Cvitanić"
+      - "Ioannis Karatzas"
+    id: "https://doi.org/10.2307/3318603"
+    type: paper
+    location: "doi:10.2307/3318603"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Related work. Examples 5.2 and 5.3 treat Brownian drifts. After matching the nuisance drift, the separated unit-clock cutoff in Example 5.3 gives the best Gaussian power at λ = 0 when ρτ > ζ and at λ = ∞ when ρτ > 0. Our theorems region_le_envelope and exists_region_eq_envelope extend this step of Part (C) of marked_word_power: for 0 < α < 1, ζ ≥ 0, 0 ≤ ρ ≤ 1 and every λ ∈ [0, ∞] they give the largest power of a feasible Gaussian test at each fixed τ ≥ 0. Lean proves the upper bound by the Neyman-Pearson lemma at the closest null drift, and a threshold test, or the constant test when the shift is zero, attains it. The transfer between overlapping records and Gaussian paths is a separate step."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "ConditionalDriftTestPower"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "ConditionalDriftTestPower/Verify.lean"
+  sanity_file: "ConditionalDriftTestPower/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 5
+  exact_claims: 10
+  total_claims: 10
+  claims_counted_in: "ConditionalDriftTestPower/receipt.json"
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "Formalization of Brownian motion in Lean"
+    id: "https://arxiv.org/abs/2511.20118"
+    relationship: independent
+    note: "By Rémy Degenne, David Ledvinka, Etienne Marion and Peter Pfaffelhuber. It constructs Brownian motion through the Kolmogorov extension and Kolmogorov-Chentsov theorems. This package uses the definition of Brownian motion in Mathlib and the results there on its increments and covariance, and has its own existence proof. No code is shared."
+
+status:
+  scope: "All 5 compared statements, under their stated hypotheses. They cover the 9 claims of the companion statement. The receipt counts one supporting statement besides, GaussianPaths.memLp_two."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the queried theorems."
+      prompting_notes: "An AI system wrote the Lean statements, the proofs and the packaging from the written statement and proof."
+  spend_usd: "not tracked"
+  notes: "The human author built and operated the automated workflow and oversees release decisions. AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. Challenge.lean contains specification placeholders for the Palomar Comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The record holds the pair of sign and magnitude, which is the same information as the price change because magnitudes are positive. The strength is capped at √h inside the definition of the alternative, as in the definition of the power curves. Curves are continuous functions on [0, ∞) with values in [0, 1], and the Hausdorff distance takes values in [0, ∞] and is that of the closures. The function φ in Part (A) is measurable, since its mean is considered. Several steps of the proof follow another route than the written proof."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ConditionalDriftTestPower"
+  theorems:
+    - name: "marked_word_power"
+      informal: "Fix 0 < α < 1 and ζ > 0. (A) For every design with m ≥ 1 and n ≥ 2, every 0 ≤ τ ≤ √h, every allowed magnitude r and every measurable φ with values in [0, 1] and mean at most α under every martingale law, the mean of φ under the alternative at τ is at most α + E min(1, ∑ p_t(r)), with E under the same law and p_t(r) = ρ_N √v_N |d_t| / (r + ρ_N √v_N |d_t|). If the allowed magnitudes are unbounded, the best power is α for every 0 ≤ τ ≤ √h. (B) Along every sequence of designs with m, n, h → ∞ and n/2^m → λ ∈ [0, ∞], if M_N/√(v_N min(n, h)) → ∞, then the supremum over 0 ≤ τ ≤ T of |β_N(τ) - α| tends to 0 for every finite T ≥ 0. (C) Along every such sequence, if M_N/√(v_N min(n, h)) → 0, ρ_N → ρ ∈ (0, 1) and the limit as K → ∞ of limsup_N E[(R²/v_N) 1{R² > K v_N}] is 0, then the closed sets of record power curves converge in Hausdorff distance to the closed set of Gaussian power curves, and β_N(τ) → Φ(Φ⁻¹(α) + s_λ(τ)) for every τ ≥ 0. Here s_0(τ) = (ρτ - ζ)_+, s_∞(τ) = ρτ, and for 0 < λ < ∞, s_λ(τ) ≥ 0 satisfies s_λ(τ)² = (2/λ) ∫₀¹ E[(ρτ|U_(λx)| - ζ)_+²] dx, where U_y is the difference of two independent Poisson variables of mean y/2 each."
+    - name: "sign_drift_formula"
+      informal: "For every design, every 0 ≤ τ < √h and every time t, almost surely under the alternative at τ, the conditional mean of the next sign given the past is θ tanh(T_t artanh θ), where θ = (τ/√h)^(1/2) and T_t is the sum of the earlier signs that followed the current word."
+    - name: "record_power_curves"
+      informal: "For every design, every real α and every real ζ, the power of each level-α test is a continuous function of τ ∈ [0, ∞) that belongs to the set of record power curves, and every member of this set has values in [0, 1]."
+    - name: "gaussianPaths_exist"
+      informal: "There is a probability space with independent standard Brownian motions, one for each of the two kinds of process and each natural number."
+    - name: "gaussian_model_well_defined"
+      informal: "Let ζ > 0, λ ∈ [0, ∞] and 0 < ρ < 1. The clocks satisfy ∑ A_j(1) = 1, the sums of B_j(1) and of C_j(1) over the channels converge in mean square, Z(u, w) is integrable with mean one for all simple fields u and w with |u_j| ≤ c_j, and every L_τ with τ ≥ 0 is integrable with mean one. A simple field has finitely many channels and a finite deterministic partition of [0, 1], and its coefficients are bounded continuous functions of finitely many path values up to the left endpoint of each interval. For every real α, the power of each feasible Gaussian test is a continuous function of τ ∈ [0, ∞) that belongs to the set of Gaussian power curves, and every member of this set has values in [0, 1]."
