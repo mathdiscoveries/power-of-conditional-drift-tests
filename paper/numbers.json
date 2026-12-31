@@ -1,0 +1,224 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "word_1_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_1_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_2_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_2_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_2_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_3_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_3_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_3_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_3_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_4_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_4_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_4_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_4_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "word_4_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cancel_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cancel_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cancel_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cancel_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cancel_5",
+      "ok": true
+    },
+    {
+      "detail": "301 points over [0,4], level 0.05, tolerance 1",
+      "name": "dense_grid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dense_increasing",
+      "ok": true
+    },
+    {
+      "detail": "301 points over [0,4], level 0.05, tolerance 1",
+      "name": "sparse_grid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sparse_increasing",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "flat_below_cost",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "unit_shift",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "dense0": {
+      "auxiliary": true,
+      "key": "dense0",
+      "note": "Power at signal slope 0",
+      "ratio": null,
+      "raw": "0.05",
+      "tex": "0.05",
+      "word": null
+    },
+    "dense1": {
+      "auxiliary": true,
+      "key": "dense1",
+      "note": "Power at signal slope 1",
+      "ratio": null,
+      "raw": "0.2595110228",
+      "tex": "0.259511",
+      "word": null
+    },
+    "dense2": {
+      "auxiliary": true,
+      "key": "dense2",
+      "note": "Power at signal slope 2",
+      "ratio": null,
+      "raw": "0.6387600313",
+      "tex": "0.63876",
+      "word": null
+    },
+    "dense3": {
+      "auxiliary": true,
+      "key": "dense3",
+      "note": "Power at signal slope 3",
+      "ratio": null,
+      "raw": "0.9123145368",
+      "tex": "0.912315",
+      "word": null
+    },
+    "dense4": {
+      "auxiliary": true,
+      "key": "dense4",
+      "note": "Power at signal slope 4",
+      "ratio": null,
+      "raw": "0.9907422946",
+      "tex": "0.990742",
+      "word": null
+    },
+    "sparse0": {
+      "auxiliary": true,
+      "key": "sparse0",
+      "note": "Power at signal slope 0",
+      "ratio": null,
+      "raw": "0.05",
+      "tex": "0.05",
+      "word": null
+    },
+    "sparse1": {
+      "auxiliary": true,
+      "key": "sparse1",
+      "note": "Power at signal slope 1",
+      "ratio": null,
+      "raw": "0.05",
+      "tex": "0.05",
+      "word": null
+    },
+    "sparse2": {
+      "auxiliary": true,
+      "key": "sparse2",
+      "note": "Power at signal slope 2",
+      "ratio": null,
+      "raw": "0.2595110228",
+      "tex": "0.259511",
+      "word": null
+    },
+    "sparse3": {
+      "auxiliary": true,
+      "key": "sparse3",
+      "note": "Power at signal slope 3",
+      "ratio": null,
+      "raw": "0.6387600313",
+      "tex": "0.63876",
+      "word": null
+    },
+    "sparse4": {
+      "auxiliary": true,
+      "key": "sparse4",
+      "note": "Power at signal slope 4",
+      "ratio": null,
+      "raw": "0.9123145368",
+      "tex": "0.912315",
+      "word": null
+    }
+  }
+}
